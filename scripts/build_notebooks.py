@@ -480,11 +480,11 @@ NOTEBOOKS["C_02_busi_clicks"] = [
        "No MedSAM point inference. Ground truth selects simulated clicks; these are oracle "
        "experiments. Initial clicks match across models; adaptive corrections can differ. "
        "One initial click/object, then up to five additional clicks/object.\n\n" + PREREQ),
-    params('RUN_REF = "role-c-phase2-completion"  # change to main after merge\n'
+    params('RUN_REF = "main"\n'
            'CONFIG = "configs/c_busi_clicks.yaml"\n'),
     setup(),
-    code('check_gpu()\n'
-         'from promptshift.paths import get_paths\n'
+    code('from promptshift.paths import get_paths\n\n'
+         'check_gpu()\n'
          'paths = get_paths().ensure()\n'
          'run("scripts/download_data.py", "--dataset", "busi")\n'
          'run("scripts/download_weights.py", "--model", "sam_vit_b", "--model", "sam_vit_h")\n'),
@@ -493,12 +493,13 @@ NOTEBOOKS["C_02_busi_clicks"] = [
          'run("scripts/run_click_experiment.py", "--config", CONFIG)\n'),
     md("## Integrity, confidence intervals and paired recovery\n"
        "Full analysis rejects missing configurations, duplicates and smoke runs."),
-    code('run("scripts/analyze_click_results.py", "--config", CONFIG)\n'
-         'import json, platform, torch, numpy\n'
+    code('import json\nimport platform\n\nimport numpy\nimport torch\n\n'
+         'run("scripts/analyze_click_results.py", "--config", CONFIG)\n'
          'env = dict(repo_sha=git_out("rev-parse", "HEAD"), python=platform.python_version(),\n'
          '           torch=torch.__version__, cuda=torch.version.cuda, numpy=numpy.__version__,\n'
          '           gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)\n'
-         '(paths.raw_results / "c_busi_clicks" / "environment.json").write_text(json.dumps(env, indent=2))\n'),
+         'env_path = paths.raw_results / "c_busi_clicks" / "environment.json"\n'
+         'env_path.write_text(json.dumps(env, indent=2))\n'),
     md("## Export raw metrics, click traces, protocol and analysis"),
     code('EXP_ID = "c_busi_clicks"\n'),
     export_cell('[paths.raw_results / EXP_ID, paths.summary_results / EXP_ID]', 'C_02'),
@@ -512,7 +513,7 @@ NOTEBOOKS["C_03_busi_baselines_demo"] = [
        "452 train images, best checkpoint selected by 65 validation images, then one "
        "evaluation on 129 test images. No test-set tuning. "
        "Run the BUSI box experiment before the final analysis.\n\n" + PREREQ),
-    params('RUN_REF = "role-c-phase2-completion"  # change to main after merge\n'
+    params('RUN_REF = "main"\n'
            'CONFIG = "configs/c_busi_box.yaml"\n'),
     setup(),
     code('check_gpu()\n'
@@ -528,14 +529,166 @@ NOTEBOOKS["C_03_busi_baselines_demo"] = [
          'run("scripts/train_unet.py", "--config", CONFIG)\n'),
     md("## Recompute box statistics with baselines\n"
        "Missing box models remain visible in analysis_status.json."),
-    code('run("scripts/analyze_results.py", "--config", CONFIG)\n'
-         'from promptshift.paths import get_paths\n'
+    code('from promptshift.paths import get_paths\n\n'
+         'run("scripts/analyze_results.py", "--config", CONFIG)\n'
          'paths = get_paths()\n'
          'EXP_ID = "c_busi_box"\n'),
     export_cell('[*sorted((paths.raw_results / EXP_ID).glob("unet*")),\n'
                 ' *sorted((paths.raw_results / EXP_ID).glob("classical*")),\n'
                 ' paths.summary_results / EXP_ID, paths.results / "validation/real_demo",\n'
                 ' paths.summary_results / "classical_grid_busi.csv"]', 'C_03'),
+]
+
+
+NOTEBOOKS["P3_01_medsam_decoder_ft"] = [
+    md(
+        "# P3_01 · Fine-tune only MedSAM's mask decoder with box noise (RQ5)\n\n"
+        "Question: does training MedSAM's decoder on noisier boxes make it more robust to "
+        "imperfect boxes? The image and prompt encoders stay frozen; only the mask decoder "
+        "(~4 M parameters) is trained on the Kvasir train split (700 images; Kvasir is not in "
+        "MedSAM's training data). Three variants (`configs/p3_medsam_ft.yaml`):\n\n"
+        "| model | training box noise per edge (1024 px space) |\n|---|---|\n"
+        "| `medsam_ft_out20` | outward 0–20 px: official MedSAM recipe (control) |\n"
+        "| `medsam_ft_out50` | outward 0–50 px: the spec's wider noise |\n"
+        "| `medsam_ft_sym50` | inward or outward up to 50 px: boxes also shrink and shift |\n\n"
+        "The checkpoint of each variant is chosen on the val split; then all variants and the "
+        "unchanged `medsam` are evaluated once on the same 200 test images and the same prompts "
+        "as the P1 pilot (box jitter 6 levels × 3 seeds + box scale 6 levels). Optional: the same "
+        "decoders on the BUSI test split (BUSI *is* in MedSAM's training data).\n\n"
+        "Roughly 10 min training + 40 min Kvasir evaluation (+ 25 min BUSI) on a T4. "
+        "**Resumable**: training saves after every epoch and the evaluation skips finished "
+        "images; after a disconnect just *Run all* again. Needs P1_00 first (data + weights).\n\n"
+        + PREREQ
+    ),
+    params(
+        'RUN_REF = "main"  # branch, tag or commit to run\n'
+        "VARIANTS = None  # None = all three; e.g. [\"medsam_ft_sym50\"]\n"
+        "EPOCHS = None  # None = config value (30); a small number = quick smoke run\n"
+        "RUN_BUSI = True  # also evaluate on the BUSI test split\n"
+    ),
+    setup(),
+    code(
+        "check_gpu()\n"
+        'run("scripts/download_weights.py", "--model", "medsam")\n'
+        'run("scripts/download_data.py", "--dataset", "kvasir_seg")\n'
+        "if RUN_BUSI:\n"
+        '    run("scripts/download_data.py", "--dataset", "busi")\n'
+    ),
+    md(
+        "## 1. Train the decoders\n"
+        "Frozen-encoder embeddings are cached on the Colab disk (`/content/cache`, rebuilt in a "
+        "few minutes after a disconnect); checkpoints and the best decoders go to Drive "
+        "(`<Drive>/checkpoints/p3_medsam_ft/`, `<Drive>/weights/finetuned/`)."
+    ),
+    code(
+        'args = ["scripts/finetune_medsam.py"]\n'
+        "if IN_COLAB:\n"
+        '    args += ["--cache-dir", "/content/cache/medsam_emb"]\n'
+        "if EPOCHS:\n"
+        '    args += ["--epochs", EPOCHS]\n'
+        "for v in VARIANTS or []:\n"
+        '    args += ["--variant", v]\n'
+        "run(*args)\n"
+    ),
+    md("## 2. Evaluate on the Kvasir test split, then statistics and figures"),
+    code(
+        'MODELS = ["medsam", *(VARIANTS or ["medsam_ft_out20", "medsam_ft_out50", '
+        '"medsam_ft_sym50"])]\n'
+        'run("scripts/run_experiment.py", "--config", "configs/p3_medsam_ft.yaml", '
+        '"--models", *MODELS)\n'
+        'run("scripts/analyze_results.py", "--config", "configs/p3_medsam_ft.yaml")\n'
+    ),
+    md("## 3. (Optional) The same decoders on the BUSI test split"),
+    code(
+        "if RUN_BUSI:\n"
+        '    run("scripts/run_experiment.py", "--config", "configs/p3_busi_ft.yaml", '
+        '"--models", *MODELS)\n'
+        '    run("scripts/analyze_results.py", "--config", "configs/p3_busi_ft.yaml")\n'
+    ),
+    md("## 4. Results"),
+    code(
+        "import json\n\n"
+        "import pandas as pd\n"
+        "from IPython.display import Image, display\n\n"
+        "from promptshift.paths import get_paths\n\n"
+        "paths = get_paths()\n"
+        'for v in MODELS[1:]:\n'
+        '    r = json.loads((paths.raw_results / "p3_medsam_ft" / f"{v}.json").read_text())\n'
+        '    print(v, "best epoch", r["best_epoch"], "val Dice", round(r["best_val_dice"], 4),\n'
+        '          "(unchanged MedSAM", round(r["val_dice_medsam"], 4), ")")\n'
+        'for exp in ["p3_kvasir_ft"] + (["p3_busi_ft"] if RUN_BUSI else []):\n'
+        "    out = paths.summary_results / exp\n"
+        '    print("\\n==", exp)\n'
+        '    display(pd.read_csv(out / "dice_drop.csv"))\n'
+        '    t = pd.read_csv(out / "paired_tests.csv")\n'
+        '    display(t[t.left.eq("medsam") | t.right.eq("medsam")].round(4))\n'
+        '    display(Image(str(out / "box_jitter.png"), width=700))\n'
+    ),
+    md("## 5. Export"),
+    code(
+        'EXP_ID = "p3_kvasir_ft"\n'
+        'EXPS = ["p3_kvasir_ft"] + (["p3_busi_ft"] if RUN_BUSI else [])\n'
+    ),
+    export_cell(
+        '[paths.raw_results / "p3_medsam_ft", *(paths.raw_results / e for e in EXPS),\n'
+        "         *(paths.summary_results / e for e in EXPS)]",
+        "P3_01",
+    ),
+]
+
+
+def _body(name: str, start: int, stop: int | None = None) -> list[dict]:
+    """Cells of one notebook without its title, parameters and setup (or a slice of them)."""
+    return NOTEBOOKS[name][start:stop]
+
+
+# All five steps in one notebook: one Drive mount, one setup, one export at the end.
+# U-Net runs before the pilot's report tables, so the tables already contain the U-Net row.
+NOTEBOOKS["P1_run_all"] = [
+    md(
+        "# P1 · Run everything (P1_00 → P1_04 in one notebook)\n\n"
+        "1. Setup: weights and data to Drive (P1_00)\n"
+        "2. Data check (P1_01)\n"
+        "3. Model parity on GPU (P1_02)\n"
+        "4. U-Net baseline (P1_04)\n"
+        "5. Kvasir box-prompt pilot, report tables, examples (P1_03)\n"
+        "6. One export zip with everything\n\n"
+        "About 1.5–2.5 h on a T4. **Every step is resumable**: after a disconnect just "
+        "*Run all* again; finished downloads, U-Net epochs and pilot images are skipped "
+        "(the data check and parity re-run, about 20 min). The single notebooks P1_00–P1_04 "
+        "do the same steps one at a time.\n\n" + PREREQ
+    ),
+    params(
+        'WEIGHTS = ["sam_vit_b", "sam_vit_h", "medsam"]\n'
+        'DATASETS = ["kvasir_seg", "coco_val2017", "isic2018", "busi"]\n'
+        'SAM_MODELS = ["sam_vit_b", "sam_vit_h"]  # parity check\n'
+        'EXP_ID = "p1_kvasir_pilot"\n'
+        "MODELS = None  # pilot models; None = all in the config\n"
+        "MAX_IMAGES = None  # None = whole test split; a small number = quick smoke run\n"
+        "EPOCHS = None  # U-Net; None = config value (60)\n"
+    ),
+    setup(),
+    md("# Part 1 · Setup (P1_00)"),
+    *_body("P1_00_setup_colab", 3),
+    md("# Part 2 · Data check (P1_01)"),
+    *_body("P1_01_data_check", 3),
+    md("# Part 3 · Model parity (P1_02)"),
+    *_body("P1_02_medsam_parity", 3),
+    md("# Part 4 · U-Net baseline (P1_04)"),
+    *_body("P1_04_unet_kvasir", 3, -2),
+    md("# Part 5 · Kvasir box-prompt pilot (P1_03)"),
+    *_body("P1_03_kvasir_box_pilot", 3, -2),
+    md(
+        "# Part 6 · Export\n"
+        "One zip with `raw/<EXP_ID>/` (pilot + U-Net), `parity/`, `summary/`, `figures/`, "
+        "`colab_check/` and `environment_colab.json` (paths relative to `results/`). "
+        "A copy stays in `<Drive>/export/`."
+    ),
+    export_cell(
+        "[exp_dir, *(paths.results / p for p in\n"
+        '         ("parity", "summary", "figures", "colab_check", "environment_colab.json"))]',
+        "P1_ALL",
+    ),
 ]
 
 

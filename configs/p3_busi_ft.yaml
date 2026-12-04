@@ -1,0 +1,9 @@
+# Phase 3 transfer check: the decoders fine-tuned on Kvasir (p3_medsam_ft.yaml) evaluated on the
+# BUSI test split. BUSI IS in MedSAM's training data (docs/leakage.md), so this only asks whether
+# Kvasir fine-tuning hurts or helps on another modality; it is not an unseen-data result.
+exp_id: p3_busi_ft
+dataset: busi
+split: test
+models: [medsam, medsam_ft_out20, medsam_ft_out50, medsam_ft_sym50]
+perturbations: [box_jitter, box_scale]
+max_images: null

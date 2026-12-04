@@ -24,6 +24,7 @@ def test_expected_notebooks():
     assert NAMES == [
         "P1_00_setup_colab", "P1_01_data_check", "P1_02_medsam_parity", "P1_03_kvasir_box_pilot",
         "P1_04_unet_kvasir", "C_01_busi_analysis", "C_02_busi_clicks", "C_03_busi_baselines_demo",
+        "P3_01_medsam_decoder_ft", "P1_run_all",
     ]  # fmt: skip
 
 
