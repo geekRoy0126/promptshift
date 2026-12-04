@@ -17,8 +17,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-MODEL_COLORS = {"sam_vit_b": "#2a78d6", "sam_vit_h": "#eb6834", "medsam": "#1baf7a"}
-MODEL_LABELS = {"sam_vit_b": "SAM ViT-B", "sam_vit_h": "SAM ViT-H", "medsam": "MedSAM"}
+MODEL_COLORS = {
+    "sam_vit_b": "#2a78d6", "sam_vit_h": "#eb6834", "medsam": "#1baf7a",
+    # P3 fine-tuned MedSAM decoders (only plotted together with medsam, never with SAM ViT-B/H)
+    "medsam_ft_out20": "#8a5cd1", "medsam_ft_out50": "#c9a227", "medsam_ft_sym50": "#d6457f",
+}  # fmt: skip
+MODEL_LABELS = {
+    "sam_vit_b": "SAM ViT-B", "sam_vit_h": "SAM ViT-H", "medsam": "MedSAM",
+    "medsam_ft_out20": "MedSAM-FT outward 0-20 px (control)",
+    "medsam_ft_out50": "MedSAM-FT outward 0-50 px",
+    "medsam_ft_sym50": "MedSAM-FT inward/outward 50 px",
+}  # fmt: skip
 BASELINE_STYLE = {
     "unet": {"color": "#3d3c3a", "ls": "--", "label": "U-Net (no prompt)"},
     "classical": {"color": "#7a7974", "ls": ":", "label": "Classical (no prompt)"},
@@ -125,7 +134,7 @@ def examples_figure(panels: list[dict], levels: list[float], models: list[str]):
     fig, axes = plt.subplots(n_rows, n_cols, figsize=(2.2 * n_cols, 2.2 * n_rows), squeeze=False)
     for r, p in enumerate(panels):
         axes[r, 0].imshow(p["image"])
-        axes[r, 0].set_title(p["image_id"][:12], fontsize=7, color=MUTED)
+        axes[r, 0].set_title(p.get("label", p["image_id"][:12]), fontsize=7, color=MUTED)
         axes[r, 1].imshow(p["image"])
         axes[r, 1].contour(p["gt"], levels=[0.5], colors=["white"], linewidths=1.2)
         axes[r, 1].set_title("GT", fontsize=8, color=INK)
