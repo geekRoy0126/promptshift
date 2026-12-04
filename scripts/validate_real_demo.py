@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import time
 from pathlib import Path
 
@@ -15,6 +14,14 @@ from promptshift.config import load_config
 from promptshift.data import get_dataset
 from promptshift.demo import build_app
 from promptshift.paths import get_paths
+
+
+def export_png(source: Path, destination: Path) -> np.ndarray:
+    """Save a decoded transport image as genuine PNG without changing RGB pixels."""
+    with Image.open(source) as image:
+        array = np.asarray(image.convert("RGB"))
+    Image.fromarray(array).save(destination, format="PNG")
+    return array
 
 
 def main():
@@ -54,10 +61,9 @@ def main():
             assert "SAM ViT-B and MedSAM" in result[2] and "Mock" not in result[2]
             arrays = []
             for name, file in zip(["sam_vit_b", "medsam"], result[:2], strict=True):
-                array = np.asarray(Image.open(file).convert("RGB"))
+                array = export_png(Path(file), out / f"{label}_{name}.png")
                 assert array.shape == sample.image.shape
                 arrays.append(array)
-                shutil.copy(file, out / f"{label}_{name}.png")
             records.append(
                 dict(
                     condition=label,

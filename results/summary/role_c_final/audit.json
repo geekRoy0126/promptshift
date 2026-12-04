@@ -1,0 +1,78 @@
+{
+  "scope": "Reanalysis of committed evidence; no new GPU inference or human review",
+  "statistical_unit": "image, seeds averaged first",
+  "bootstrap": {
+    "n": 2000,
+    "seed": 42,
+    "ci": 0.95
+  },
+  "prompted_rows": 17802,
+  "grids": [
+    {
+      "experiment": "c_busi_box",
+      "model": "sam_vit_b",
+      "rows": 3096,
+      "images": 129,
+      "configurations": 24,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "sam_vit_h",
+      "rows": 3096,
+      "images": 129,
+      "configurations": 24,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "medsam",
+      "rows": 3096,
+      "images": 129,
+      "configurations": 24,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_clicks",
+      "model": "sam_vit_b",
+      "rows": 4257,
+      "images": 129,
+      "configurations": 33,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_clicks",
+      "model": "sam_vit_h",
+      "rows": 4257,
+      "images": 129,
+      "configurations": 33,
+      "complete": true
+    }
+  ],
+  "baselines": {
+    "unet": {
+      "mean": 0.8250882921366143,
+      "lo": 0.7850783941675807,
+      "hi": 0.8604557075241108,
+      "n_images": 129
+    },
+    "classical": {
+      "mean": 0.15816456166474685,
+      "lo": 0.12765628927431769,
+      "hi": 0.19104029907791428,
+      "n_images": 129
+    }
+  },
+  "failure_records_checked": 6,
+  "human_failure_reviews_completed": 0,
+  "phase3_finetuning_results": "pending; not included in scores",
+  "raw_sha256": {
+    "results/raw/c_busi_box/sam_vit_b.csv": "8aac1141dd0e816ae596d6d862061e8f2d15683acf50d74172c234bdb9e2f68c",
+    "results/raw/c_busi_box/sam_vit_h.csv": "bd99d98db563ce629d0f5e6679f77a48e41fa82a3ff3ceae694166cf611d1fe3",
+    "results/raw/c_busi_box/medsam.csv": "cf22d97614115e73ef98156fd848ea27083ec304fbfe27c233b1b86b0e2a578a",
+    "results/raw/c_busi_clicks/sam_vit_b.csv": "482fc808ed659177e8973b7591ef84c158adb7ef5dcb42ff70d1c1f24c9e50ee",
+    "results/raw/c_busi_clicks/sam_vit_h.csv": "343f0e6001fec32ad73aab9f3e0a927414a6d9f598a3423503f36c247af98dac",
+    "results/raw/c_busi_box/unet.csv": "fdf75531869d0670ceacf2d47d67c49e940928d7949ade439d077bbd0abc1afa",
+    "results/raw/c_busi_box/classical.csv": "b25b9f2b5e88b1054e23742826590f49149b3a8923dc378a06d38997988aca13"
+  }
+}
