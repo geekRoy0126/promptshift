@@ -37,7 +37,19 @@ IN_COLAB = "COLAB_RELEASE_TAG" in os.environ
 if IN_COLAB:
     from google.colab import drive, userdata
 
-    drive.mount("/content/drive")
+    for _try in range(2):  # a second try fixes most stale or timed-out mounts
+        try:
+            drive.mount("/content/drive", force_remount=_try > 0)
+            break
+        except Exception as _e:  # authorization closed/denied, wrong account, Drive timeout
+            _mount_error = _e
+    else:  # no Drive: keep going on the Colab disk (lost when the runtime ends)
+        DRIVE_ROOT = "/content/promptshift_data"
+        print(f"Google Drive did not mount ({{_mount_error}}). Continuing WITHOUT Drive:\\n"
+              f"data, weights and results go to {{DRIVE_ROOT}} and are downloaded again; the\\n"
+              "results zip is still downloaded at the end, but a disconnect loses progress.\\n"
+              "To use Drive: Runtime > Disconnect and delete runtime, Run all, choose your\\n"
+              "account in the Google window and tick ALL permissions (incl. Google Drive).")
     os.environ["PROMPTSHIFT_ROOT"] = DRIVE_ROOT  # read by promptshift.paths in every script
     Path(DRIVE_ROOT).mkdir(parents=True, exist_ok=True)
     REPO = Path("/content/promptshift")
