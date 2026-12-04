@@ -1,0 +1,48 @@
+{
+  "mode": "MOCK HTTP UI verification only; synthetic masks are not experiment results",
+  "real_inference_rerun": false,
+  "host": "127.0.0.1",
+  "share": false,
+  "python": "3.12.2",
+  "gradio": "5.50.0",
+  "checks": [
+    {
+      "input_mode": "RGB",
+      "box": [
+        10,
+        20,
+        90,
+        80
+      ],
+      "passed": true
+    },
+    {
+      "input_mode": "L",
+      "box": [
+        10,
+        20,
+        90,
+        80
+      ],
+      "passed": true
+    },
+    {
+      "input_mode": "RGBA",
+      "box": [
+        10,
+        20,
+        90,
+        80
+      ],
+      "passed": true
+    },
+    {
+      "invalid_input": "reversed",
+      "rejected": true
+    },
+    {
+      "invalid_input": "missing",
+      "rejected": true
+    }
+  ]
+}
