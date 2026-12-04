@@ -77,9 +77,11 @@ def read_results(path, cfg, method):
 def analyze(cfg, paths, out):
     out.mkdir(parents=True, exist_ok=True)
     source = paths.raw_results / cfg["exp_id"]
+    # Config models first (e.g. the P3 medsam_ft_* variants), then the standard set; no duplicates.
+    methods = list(dict.fromkeys([*cfg.get("models", []), *METHODS]))
     raw = {
         m: read_results(source / f"{m}.csv", cfg, m)
-        for m in METHODS
+        for m in methods
         if (source / f"{m}.csv").is_file()
     }
     if not raw:

@@ -7,12 +7,16 @@ from pathlib import Path
 from promptshift.models.base import PromptableSegmenter, select_device
 from promptshift.models.mock import MockSegmenter
 
-MODEL_NAMES = ("sam_vit_b", "sam_vit_h", "medsam", "mock")
+MODEL_NAMES = ("sam_vit_b", "sam_vit_h", "medsam", "mock")  # plus medsam_ft_<variant> (P3)
 
 
 def load_model(name: str, weights_dir: Path, device: str = "auto") -> PromptableSegmenter:
     if name == "mock":
         return MockSegmenter()
+    if name.startswith("medsam_ft_"):
+        from promptshift.models.medsam_ft import MedSamFinetunedSegmenter
+
+        return MedSamFinetunedSegmenter(name, Path(weights_dir), device)
     if name in ("sam_vit_b", "sam_vit_h"):
         from promptshift.models.sam import SamSegmenter
 
