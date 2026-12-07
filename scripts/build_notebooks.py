@@ -573,7 +573,7 @@ NOTEBOOKS["P3_01_medsam_decoder_ft"] = [
         + PREREQ
     ),
     params(
-        'RUN_REF = "role-a-phase3"  # Phase 3 branch (PR #5); change to "main" after merge\n'
+        'RUN_REF = "main"\n'
         "VARIANTS = None  # None = all three; e.g. [\"medsam_ft_sym50\"]\n"
         "EPOCHS = None  # None = config value (30); a small number = quick smoke run\n"
         "RUN_BUSI = True  # also evaluate on the BUSI test split\n"
