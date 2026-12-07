@@ -704,6 +704,141 @@ NOTEBOOKS["P1_run_all"] = [
 ]
 
 
+ISIC_IMAGES = 2594  # official ISIC 2018 Task 1 training images (all needed: U-Net train/val/test)
+
+# COCO + ISIC box experiments (the Phase 2 "next steps"): same models and prompts as Kvasir/BUSI.
+NOTEBOOKS["P2_run_all"] = [
+    md(
+        "# P2 · COCO and ISIC box-prompt experiments (Run all)\n\n"
+        "The same experiment as the Kvasir pilot and BUSI (SAM ViT-B, SAM ViT-H, MedSAM × box "
+        "jitter 6 levels × 3 seeds + box scale 6 levels = 24 prompts per sample) on:\n\n"
+        "| part | data | samples | extra |\n|---|---|---|---|\n"
+        "| COCO (`configs/p2_coco_box.yaml`) | COCO val2017, natural images, unseen by MedSAM "
+        "| 1000 sampled instances | none (evaluation-only dataset) |\n"
+        "| ISIC (`configs/p2_isic_box.yaml`) | ISIC 2018 dermoscopy, **seen** by MedSAM "
+        "| 519 test images | U-Net baseline (train 1816 / val 259, 60 epochs) |\n\n"
+        "Rough T4 time: COCO 2–3 h; ISIC 4–5 h (its images are ~3000×2000, ten times Kvasir's "
+        "pixels, so the metrics take longer; plus ~15 min to download the 11 GB image zip to the "
+        "Colab disk and ~1 h U-Net). **Everything is resumable**: after a disconnect or the "
+        "Colab time limit just *Run all* again; finished images and U-Net epochs are skipped. "
+        "Use `RUN_COCO` / `RUN_ISIC` to split the work over two sessions or two people.\n\n"
+        "Drive needs about 1 GB free: COCO images (~150 MB) and ISIC masks are kept there; the "
+        "ISIC images stay on the Colab disk and are downloaded again in a new session.\n\n"
+        "Needs P1_00 first (weights on Drive). At the end a results zip is downloaded: give it "
+        "to Claude Code.\n\n" + PREREQ
+    ),
+    params(
+        'RUN_REF = "main"\n'
+        "RUN_COCO = True\n"
+        "RUN_ISIC = True\n"
+        "RUN_UNET = True  # ISIC U-Net baseline\n"
+        "MODELS = None  # None = sam_vit_b, sam_vit_h, medsam\n"
+        "MAX_IMAGES = None  # None = whole test split; small number = quick smoke run (no stats)\n"
+        "EPOCHS = None  # U-Net; None = config value (60)\n"
+    ),
+    setup(),
+    code(
+        "import shutil\n\n"
+        "from promptshift.paths import get_paths\n\n"
+        "check_gpu()\n"
+        "paths = get_paths().ensure()\n"
+        'COCO_CFG, ISIC_CFG = "configs/p2_coco_box.yaml", "configs/p2_isic_box.yaml"\n'
+        'SMOKE = "_smoke" if MAX_IMAGES else ""\n'
+        'EXPS = ([f"p2_coco_box{SMOKE}"] if RUN_COCO else []) + '
+        '([f"p2_isic_box{SMOKE}"] if RUN_ISIC else [])\n'
+        'WEIGHTS = MODELS or ["sam_vit_b", "sam_vit_h", "medsam"]\n'
+        'run("scripts/download_weights.py", *[a for w in WEIGHTS for a in ("--model", w)])\n\n\n'
+        "def box_experiment(cfg, exp_id):\n"
+        '    args = ["scripts/run_experiment.py", "--config", cfg, "--exp-id", exp_id]\n'
+        "    if MODELS:\n"
+        '        args += ["--models", *MODELS]\n'
+        "    if MAX_IMAGES:\n"
+        '        args += ["--max-images", MAX_IMAGES]\n'
+        "    run(*args)\n"
+        "    if not MAX_IMAGES:  # statistics need the whole split\n"
+        '        run("scripts/analyze_results.py", "--config", cfg)\n'
+    ),
+    md(
+        "# Part 1 · COCO val2017\n"
+        "Annotations (~250 MB) to Drive, then only the images of the 1000 sampled instances."
+    ),
+    code(
+        "if RUN_COCO:\n"
+        '    run("scripts/download_data.py", "--dataset", "coco_val2017", "--skip-images")\n'
+        '    run("scripts/fetch_images.py", "--config", COCO_CFG)\n'
+        '    box_experiment(COCO_CFG, f"p2_coco_box{SMOKE}")\n'
+    ),
+    md(
+        "# Part 2 · ISIC 2018\n"
+        "## 2.1 Data\n"
+        "Masks (27 MB) to Drive; the image zip (11 GB) to the Colab disk `/content/isic_local`, "
+        "extracted, then the zip is deleted. Skipped if all images are already there."
+    ),
+    code(
+        "if RUN_ISIC:\n"
+        '    run("scripts/download_data.py", "--dataset", "isic2018", "--skip-images")\n'
+        "    if IN_COLAB:\n"
+        '        isic_local = Path("/content/isic_local")\n'
+        '        img_dir = isic_local / "data/isic2018/ISIC2018_Task1-2_Training_Input"\n'
+        f'        if len(list(img_dir.glob("*.jpg"))) != {ISIC_IMAGES}:  # missing or partial\n'
+        "            shutil.rmtree(img_dir, ignore_errors=True)\n"
+        '            run("scripts/download_data.py", "--dataset", "isic2018",\n'
+        '                "--root", isic_local)\n'
+        '            zip_path = img_dir.with_name(img_dir.name + ".zip")\n'
+        "            zip_path.unlink(missing_ok=True)  # frees 11 GB of Colab disk\n"
+        '        os.environ["PROMPTSHIFT_ISIC_IMAGE_DIR"] = str(img_dir)  # read by the loader\n'
+        '        n = len(list(img_dir.glob("*.jpg")))\n'
+        f'        assert n == {ISIC_IMAGES}, f"{{n}} ISIC images on the Colab disk"\n'
+        '        print(n, "ISIC images in", img_dir)\n'
+        "    else:  # local smoke run: fetch single test images from the remote zip\n"
+        '        run("scripts/fetch_images.py", "--config", ISIC_CFG)\n'
+    ),
+    md(
+        "## 2.2 U-Net baseline\n"
+        "Same trainer and settings as Kvasir and BUSI; checkpoint chosen on val, one test "
+        "evaluation. Resumes from `<Drive>/checkpoints/p2_isic_box/`."
+    ),
+    code(
+        "if RUN_ISIC and RUN_UNET and IN_COLAB:\n"
+        '    args = ["scripts/train_unet.py", "--config", ISIC_CFG]\n'
+        "    if EPOCHS:\n"
+        '        args += ["--epochs", EPOCHS]\n'
+        "    if MAX_IMAGES:\n"
+        '        args += ["--exp-id", "p2_isic_box_smoke", "--max-test", MAX_IMAGES]\n'
+        "    run(*args)\n"
+    ),
+    md("## 2.3 Box experiment and statistics"),
+    code(
+        "if RUN_ISIC:\n"
+        '    box_experiment(ISIC_CFG, f"p2_isic_box{SMOKE}")\n'
+    ),
+    md("# Part 3 · Results"),
+    code(
+        "import pandas as pd\n"
+        "from IPython.display import Image, display\n\n"
+        "for exp in EXPS:\n"
+        '    print("\\n==", exp)\n'
+        "    for f in sorted((paths.raw_results / exp).glob(\"*_summary.json\")):\n"
+        '        print(f.name, f.read_text().replace("\\n", " ")[:300])\n'
+        "    out = paths.summary_results / exp\n"
+        '    if (out / "dice_drop.csv").is_file():\n'
+        '        display(pd.read_csv(out / "integrity.csv"))\n'
+        '        display(pd.read_csv(out / "dice_drop.csv").round(4))\n'
+        '        display(Image(str(out / "box_jitter.png"), width=700))\n'
+    ),
+    md(
+        "# Part 4 · Export\n"
+        "Raw CSVs and summaries of the parts that ran (paths relative to `results/`). "
+        "A copy stays in `<Drive>/export/`."
+    ),
+    code('EXP_ID = "_".join(e.removeprefix("p2_") for e in EXPS) or "none"\n'),
+    export_cell(
+        "[*(paths.raw_results / e for e in EXPS), *(paths.summary_results / e for e in EXPS)]",
+        "P2_ALL",
+    ),
+]
+
+
 def notebook(cells: list[dict]) -> dict:
     out = []
     for i, c in enumerate(cells):

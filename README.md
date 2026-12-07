@@ -129,6 +129,7 @@ See [Phase 3: decoder fine-tuning and failure gallery](docs/phase3_role_a.md).
 - **RQ5, MedSAM decoder fine-tuning:** `notebooks/P3_01_medsam_decoder_ft.ipynb` trains three
   decoder variants on Kvasir train (`configs/p3_medsam_ft.yaml`; the encoders stay frozen) and
   evaluates them against unchanged MedSAM on the Kvasir test split. Optionally it also runs on
-  BUSI. Full Colab run pending.
+  BUSI. Result: symmetric box noise (`medsam_ft_sym50`) cuts the Kvasir Dice drop at 20 % jitter
+  from 0.137 to 0.016.
 - **Failure gallery by category** (small object, low contrast, blurry boundary):
   `python scripts/make_gallery.py` → `results/summary/p1_kvasir_pilot/gallery/`.

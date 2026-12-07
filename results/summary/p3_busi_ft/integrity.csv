@@ -1,0 +1,5 @@
+model,rows,images,expected_images,complete,invalid_rows,valid_rows
+medsam,3096,129,129,True,0,3096
+medsam_ft_out20,3096,129,129,True,0,3096
+medsam_ft_out50,3096,129,129,True,0,3096
+medsam_ft_sym50,3096,129,129,True,0,3096
