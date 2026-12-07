@@ -74,6 +74,39 @@ def test_filtering_and_sampling(fake_coco):
     )
 
 
+def test_fetch_images_once_per_file(fake_coco, monkeypatch):
+    import importlib.util
+
+    from promptshift.paths import REPO_ROOT
+
+    spec = importlib.util.spec_from_file_location("fi", REPO_ROOT / "scripts/fetch_images.py")
+    fi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fi)
+    ds = CocoVal2017(fake_coco)
+    calls = []
+    monkeypatch.setattr(ds, "ensure_image", lambda i: calls.append(i))
+    assert fi.fetch_all(ds, [make_id(1, 10), make_id(2, 13)], workers=2) == []
+    assert sorted(calls) == [make_id(1, 10), make_id(2, 13)]
+
+    def flaky(i):
+        raise OSError("offline")
+
+    monkeypatch.setattr(ds, "ensure_image", flaky)
+    monkeypatch.setattr(fi.time, "sleep", lambda s: None)
+    assert fi.fetch_all(ds, [make_id(1, 10)], workers=1) == [make_id(1, 10)]
+
+
+def test_p2_configs():
+    from promptshift.config import load_config
+    from promptshift.paths import REPO_ROOT
+
+    for name, ds in [("p2_coco_box", "coco_val2017"), ("p2_isic_box", "isic2018")]:
+        cfg = load_config(REPO_ROOT / "configs" / f"{name}.yaml")
+        assert cfg["exp_id"] == name and cfg["dataset"] == ds and cfg["split"] == "test"
+        assert cfg["models"] == ["sam_vit_b", "sam_vit_h", "medsam"]
+        assert cfg["perturbations"] == ["box_jitter", "box_scale"]
+
+
 def test_instance_mask_is_one_object(fake_coco):
     ds = CocoVal2017(fake_coco)
     st = ds.instance_stats(make_id(1, 10))

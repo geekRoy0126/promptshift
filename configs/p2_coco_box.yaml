@@ -1,0 +1,8 @@
+# P2 (RQ1/RQ2): COCO val2017, the 1000 sampled instances (committed split) x 3 models x the same
+# 24 box configurations as the Kvasir pilot. Natural images: no U-Net (evaluation-only dataset).
+exp_id: p2_coco_box
+dataset: coco_val2017
+split: test
+models: [sam_vit_b, sam_vit_h, medsam]
+perturbations: [box_jitter, box_scale]
+max_images: null

@@ -8,11 +8,14 @@ With --skip-images only the masks are extracted, plus
                                                                    read with range requests)
 and single images are fetched on demand into ..._Training_Input_samples/ (never into the
 full folder, so a partial folder can't stop the full extraction later).
+If PROMPTSHIFT_ISIC_IMAGE_DIR is set, images are read from that folder first (P2_run_all puts
+the extracted image zip on the Colab disk; Drive keeps only masks and results).
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -27,11 +30,19 @@ IMG_DIR = "ISIC2018_Task1-2_Training_Input"
 GT_DIR = "ISIC2018_Task1_Training_GroundTruth"
 INDEX_FILE = f"{IMG_DIR}.index.json"
 SAMPLES_DIR = f"{IMG_DIR}_samples"
+IMAGE_DIR_ENV = "PROMPTSHIFT_ISIC_IMAGE_DIR"
 # https://challenge.isic-archive.com/data/ : "2594 images and 12970 corresponding ground truth
 # response masks (5 for each image)" (Task 1 uses one mask per image).
 OFFICIAL_TRAINING_IMAGES = 2594
 _MASK_RE = re.compile(r"^(ISIC_\d{7})_segmentation\.png$")
 _IMG_RE = re.compile(r"^(ISIC_\d{7})\.jpg$")
+
+
+def image_dir_override() -> Path | None:
+    """Extracted image folder outside the storage root (Colab: the 11 GB image set lives on the
+    Colab disk, not on Drive). Masks, splits and results still use the storage root."""
+    value = os.environ.get(IMAGE_DIR_ENV)
+    return Path(value) if value else None
 
 
 def image_ids_from_names(names) -> set[str]:
@@ -111,8 +122,11 @@ class Isic2018:
         return lines, n_img == n_mask == OFFICIAL_TRAINING_IMAGES
 
     def image_path(self, image_id: str) -> Path:
-        full = self.root / IMG_DIR / f"{image_id}.jpg"
-        return full if full.is_file() else self.root / SAMPLES_DIR / f"{image_id}.jpg"
+        name = f"{image_id}.jpg"
+        for folder in (image_dir_override(), self.root / IMG_DIR):
+            if folder is not None and (folder / name).is_file():
+                return folder / name
+        return self.root / SAMPLES_DIR / name
 
     def ensure_image(self, image_id: str) -> Path:
         """Fetch one image from the remote zip if it is not on disk."""

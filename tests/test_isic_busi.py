@@ -82,6 +82,22 @@ def test_isic_get_with_local_images(tmp_path):
     assert s.image.shape == (40, 50, 3) and s.mask.shape == (40, 50)
 
 
+def test_isic_images_from_override_folder(tmp_path, monkeypatch):
+    """Colab: masks on Drive, images extracted on the Colab disk (P2_run_all)."""
+    ids = ["ISIC_0000000", "ISIC_0000001"]
+    data = make_isic(tmp_path / "drive", ids, index=ids)
+    local = tmp_path / "colab_disk"
+    save_png(local / "ISIC_0000001.jpg", np.full((40, 50, 3), 7, np.uint8))
+    ds = Isic2018(data)
+    monkeypatch.delenv("PROMPTSHIFT_ISIC_IMAGE_DIR", raising=False)
+    with pytest.raises(FileNotFoundError):
+        ds.get("ISIC_0000001")
+    monkeypatch.setenv("PROMPTSHIFT_ISIC_IMAGE_DIR", str(local))
+    assert ds.image_path("ISIC_0000001") == local / "ISIC_0000001.jpg"
+    assert ds.get("ISIC_0000001").image.shape == (40, 50, 3)
+    assert "_samples" in ds.image_path("ISIC_0000000").parent.name  # not there: remote fallback
+
+
 # --- BUSI ---------------------------------------------------------------------
 
 

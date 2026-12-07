@@ -1,0 +1,9 @@
+# P2 (RQ1/RQ3): ISIC 2018 Task 1 test split (519 images, committed split) x 3 models x the same
+# 24 box configurations as the Kvasir pilot, plus the U-Net baseline (train 1816 / val 259).
+# MedSAM has seen ISIC 2018 during training: report it as a seen dataset (docs/leakage.md).
+exp_id: p2_isic_box
+dataset: isic2018
+split: test
+models: [sam_vit_b, sam_vit_h, medsam]
+perturbations: [box_jitter, box_scale]
+max_images: null

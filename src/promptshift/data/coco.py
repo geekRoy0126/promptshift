@@ -118,7 +118,9 @@ class CocoVal2017:
         path = self.image_path(image_id)
         if not path.is_file():
             path.parent.mkdir(parents=True, exist_ok=True)
-            urllib.request.urlretrieve(IMAGE_URL.format(file_name=path.name), path)
+            tmp = path.with_suffix(".part")  # a broken download never looks like an image
+            urllib.request.urlretrieve(IMAGE_URL.format(file_name=path.name), tmp)
+            tmp.replace(path)
         return path
 
     def get(self, image_id: str) -> Sample:
