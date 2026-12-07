@@ -185,7 +185,17 @@ def main():
         grids=checks,
         baselines=baselines,
         failure_records_checked=len(reviews),
-        human_failure_reviews_completed=int(reviews.reviewer_reason.notna().sum()),
+        human_failure_reviews_completed=int(
+            (
+                reviews.get("review_status", pd.Series("", index=reviews.index)).eq(
+                    "human_confirmed"
+                )
+                & reviews.reviewer_reason.notna()
+            ).sum()
+        ),
+        assisted_failure_reviews_recorded=int(
+            reviews.get("review_status", pd.Series("", index=reviews.index)).eq("ai_assisted").sum()
+        ),
         phase3_finetuning_results="pending; not included in scores",
         raw_sha256=sources,
     )
