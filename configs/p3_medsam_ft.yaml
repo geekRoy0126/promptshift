@@ -1,0 +1,36 @@
+# Phase 3 stretch goal (RQ5): does fine-tuning only MedSAM's mask decoder with wider box noise
+# make it more robust to imperfect boxes? Merged on top of default.yaml.
+#
+# Training: Kvasir-SEG train split (700 images; Kvasir is NOT in MedSAM's training data, see
+# docs/leakage.md), checkpoint chosen on the val split, evaluated once on the same 200-image test
+# split and the same prompts as the P1 pilot. Three variants separate the two effects:
+#   medsam_ft_out20  official MedSAM recipe noise (edges move outward 0-20 px): control for
+#                    "more training on Kvasir" without wider noise
+#   medsam_ft_out50  spec P3: the same noise widened to 0-50 px
+#   medsam_ft_sym50  edges move inward or outward up to 50 px (boxes can shrink and shift,
+#                    like the box_jitter test perturbation)
+# medsam (unchanged weights) is re-run on the same grid as the reference.
+exp_id: p3_kvasir_ft
+dataset: kvasir_seg
+split: test
+models: [medsam, medsam_ft_out20, medsam_ft_out50, medsam_ft_sym50]
+perturbations: [box_jitter, box_scale]
+max_images: null
+
+finetune:
+  exp_id: p3_medsam_ft          # training logs: results/raw/p3_medsam_ft/
+  train_split: train
+  val_split: val
+  variants:
+    medsam_ft_out20: {noise: outward, max_px: 20}
+    medsam_ft_out50: {noise: outward, max_px: 50}
+    medsam_ft_sym50: {noise: symmetric, max_px: 50}
+  epochs: 30
+  batch_size: 8                 # objects per step
+  lr: 1.0e-4                    # MedSAM official: AdamW lr 1e-4, weight decay 0.01
+  weight_decay: 0.01
+  seed: 0
+  # Checkpoint selection: mean val Dice over these box_jitter levels (seed 0, same prompt
+  # generator as the test protocol but on val images). Epoch 0 (= unchanged MedSAM) is logged as
+  # a reference and is not a candidate.
+  val_levels: [0.0, 0.1, 0.2, 0.3]

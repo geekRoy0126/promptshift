@@ -1,0 +1,19 @@
+{
+ "rule": "lowest third of the split",
+ "n_images": 200,
+ "models": [
+  "sam_vit_b",
+  "medsam"
+ ],
+ "thresholds": {
+  "min_object_frac": 0.07751565596019959,
+  "contrast": 11.743236955677533,
+  "edge_strength": 15.702394939892644
+ },
+ "counts": {
+  "small_object": 67,
+  "low_contrast": 67,
+  "blurry_boundary": 67,
+  "none": 85
+ }
+}
