@@ -1,0 +1,33 @@
+{
+  "note": "Transport WebP decoded to genuine PNG for document compatibility. No new model inference; original GPU export manifest continues to describe original archive bytes.",
+  "files": [
+    {
+      "file": "shifted_medsam.png",
+      "original_format": "WEBP",
+      "original_sha256": "26a43aead2202450cdcde4898e4decfae64ae9d124fc6bcf50a4eca8afcd05fc",
+      "png_sha256": "f00e5c428d7cbda6de6e70d3c2e4bcece6b2f99a54d0cd734c993462dc702f33",
+      "rgb_pixels_unchanged": true
+    },
+    {
+      "file": "shifted_sam_vit_b.png",
+      "original_format": "WEBP",
+      "original_sha256": "4192dac1549dcecea252f590b11568acbd9e9b2c49edf6593250b14fc2732628",
+      "png_sha256": "4de3f762bdb742f8fa1637859dad3713cba3c4379c79d1c41225a1bf30a8a898",
+      "rgb_pixels_unchanged": true
+    },
+    {
+      "file": "wide_medsam.png",
+      "original_format": "WEBP",
+      "original_sha256": "49980963c0b4ef5f876348fdc315b66fdfcdfa11174255995c25075ea21ce909",
+      "png_sha256": "7a561bb7d34539162070f43f49c6cab4d8361eff78e8c0842c4a224227fef2b1",
+      "rgb_pixels_unchanged": true
+    },
+    {
+      "file": "wide_sam_vit_b.png",
+      "original_format": "WEBP",
+      "original_sha256": "92c88628156eacd32380193d6c6733bd6d37ab84fca47c3217374ed42613b7cc",
+      "png_sha256": "330140270c7b07477ca485e3874d6d1fde16a15fd63d02756e73a830726877c7",
+      "rgb_pixels_unchanged": true
+    }
+  ]
+}
