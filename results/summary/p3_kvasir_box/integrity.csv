@@ -1,0 +1,6 @@
+model,rows,images,expected_images,complete,invalid_rows,valid_rows,nonfinite_hd95_rows
+sam_vit_b,4800,200,200,True,0,4800,4
+sam_vit_h,4800,200,200,True,0,4800,1
+medsam,4800,200,200,True,0,4800,0
+unet,200,200,200,True,0,200,1
+classical,200,200,200,True,0,200,0

@@ -1,0 +1,61 @@
+{
+  "dataset": "kvasir_seg",
+  "experiment": "p1_kvasir_pilot",
+  "complete": true,
+  "missing_methods": [],
+  "missing_baselines": [],
+  "prompted_rows": 14400,
+  "baseline_rows": 400,
+  "training_epochs": 60,
+  "best_epoch": 56,
+  "best_val_dice": 0.8892649139421408,
+  "unet_test_dice": 0.8957895026190303,
+  "unet_test_iou": 0.845098956233924,
+  "source_model_commits": {
+    "sam_vit_b": [
+      "b670576"
+    ],
+    "sam_vit_h": [
+      "45620e1"
+    ],
+    "medsam": [
+      "b670576"
+    ],
+    "unet": [
+      "45620e1"
+    ],
+    "classical": [
+      "8fc6681"
+    ]
+  },
+  "input_sha256": {
+    "configs/default.yaml": "e9804fd06ef79984b51739e37be8880dcc801103beee747955ef5e9ad5ff8ad0",
+    "configs/p1_kvasir_pilot.yaml": "2fbcbabee3ddbbcf3de022b8a002573ec0bb6f0ab4a84171a157fab478fab802",
+    "splits/kvasir_seg.json": "75dc5043644b3219b3ea375869eaf82e5449885c1a44713a3edc7a2ce9fb985a",
+    "results/raw/p1_kvasir_pilot/sam_vit_b.csv": "bfd8d7eaefbcbd18908af2183dc02e277b85317b4e9abb8bcd4e39bc5242f0fe",
+    "results/raw/p1_kvasir_pilot/sam_vit_h.csv": "77170f23a4f872bd136e1e21c0e48ff7951546603a69b5e45df5ba8871079d70",
+    "results/raw/p1_kvasir_pilot/medsam.csv": "2b0c26e33f2125e537e752ba07155b6edf4e5a158508340650d0941462b10af5",
+    "results/raw/p1_kvasir_pilot/unet.csv": "b019fd39decd9fedcba3198dab8c19231a74389f538cb15fb021c2f338e4956d",
+    "results/raw/p1_kvasir_pilot/classical.csv": "6970cf128b771f5dff92bad79dccbb55e112b6f0ff5b20990ad218f8a053af1c",
+    "results/raw/p1_kvasir_pilot/unet_history.csv": "ac263cc53d56ea3e53ea6df1d3aacf5911a17ed4b9a156519fcdb4456271fe27",
+    "results/raw/p1_kvasir_pilot/unet_train.json": "c38831984751cd60f161efe203f7b40b48ae7243a55bfcab1ee05a220ea70da1"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "pyyaml": "6.0.3"
+  },
+  "notes": [
+    "Seeds averaged within images; 2,000 image bootstrap draws (95% CI, seed 42).",
+    "Holm correction across levels within each model pair and perturbation.",
+    "HD95 omits non-finite image averages; sample counts are exported.",
+    "Blank baseline level means no prompt; baseline rows are included in metrics.csv.",
+    "Crossover interpolation is descriptive, not a significance threshold.",
+    "Failure rankings are numerical, not manually verified causal explanations.",
+    "Matching box IoU supports pairing; original model inference was not rerun.",
+    "U-Net trained with one seed; different source commits retained."
+  ]
+}
