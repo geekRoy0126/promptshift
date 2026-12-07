@@ -1,10 +1,12 @@
 # BUSI failure case review
 
-The six panels below were re-inspected on December 4, 2026 against their linked
-raw records. They remain **AI-assisted visual observations**, not a completed
-human or clinical review. The six observations were entered in `review.csv` on December 7 at the user's request, with `review_status=ai_assisted`; human sign-off remains separate.
-The audit script verifies panel Dice and the derived overlap measures against raw
-CSV rows. Green is the annotated target, magenta the prediction, yellow the prompt.
+The six panels were re-inspected against their linked raw records. Jiani He
+confirmed the six written case descriptions in chat on December 7, 2026. The table
+records her name, date and `review_status=human_confirmed`. This records approval
+of the visual descriptions, not a clinical diagnosis, independently measured cause,
+or a new segmentation experiment. Earlier drafts remain available in Git history.
+The audit verifies panel Dice and derived overlap measures against raw CSV rows.
+Green is the annotated target, magenta the prediction, yellow the prompt.
 
 ## Selection and interpretation
 

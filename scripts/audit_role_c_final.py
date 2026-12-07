@@ -178,7 +178,8 @@ def main():
         fig.savefig(out / f"selected_failures.{extension}", dpi=200, bbox_inches="tight")
     plt.close(fig)
     report = dict(
-        scope="Reanalysis of committed evidence; no new GPU inference or human review",
+        scope="Reanalysis of committed evidence; no new GPU inference. "
+        "Description confirmation is separately recorded in review.csv.",
         statistical_unit="image, seeds averaged first",
         bootstrap=boot,
         prompted_rows=sum(x["rows"] for x in checks),
