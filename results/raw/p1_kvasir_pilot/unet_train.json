@@ -1,0 +1,27 @@
+{
+ "method": "unet",
+ "dataset": "kvasir_seg",
+ "config": {
+  "encoder": "resnet34",
+  "encoder_weights": "imagenet",
+  "input_size": 352,
+  "epochs": 60,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "seed": 0,
+  "num_workers": 2,
+  "color_jitter": 0.1,
+  "threshold": 0.5
+ },
+ "device": "cuda",
+ "torch": "2.14.1+cu130",
+ "git_sha": "45620e1",
+ "n_train": 700,
+ "n_val": 100,
+ "n_test": 200,
+ "best_epoch": 56,
+ "best_val_dice": 0.8892649139421408,
+ "test_dice": 0.8957895026190303,
+ "selection": "checkpoint with the highest val Dice (original resolution)"
+}
