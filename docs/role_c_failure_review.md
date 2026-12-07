@@ -1,10 +1,12 @@
 # BUSI failure case review
 
-The six panels below were re-inspected on December 4, 2026 against their linked
-raw records. They remain **AI-assisted visual observations**, not a completed
-human or clinical review. The original `review.csv` stays blank for team sign-off.
-The audit script verifies panel Dice and the derived overlap measures against raw
-CSV rows. Green is the annotated target, magenta the prediction, yellow the prompt.
+The six panels were re-inspected against their linked raw records. Jiani He
+confirmed the six written case descriptions in chat on December 7, 2026. The table
+records her name, date and `review_status=human_confirmed`. This records approval
+of the visual descriptions, not a clinical diagnosis, independently measured cause,
+or a new segmentation experiment. Earlier drafts remain available in Git history.
+The audit verifies panel Dice and derived overlap measures against raw CSV rows.
+Green is the annotated target, magenta the prediction, yellow the prompt.
 
 ## Selection and interpretation
 
@@ -63,4 +65,6 @@ linked panel and enter an accepted or corrected description in `reviewer_reason`
 Record reviewer name, date and any disagreement in `reviewer_notes`. Describe
 visible selection, clipping or undersegmentation rather than diagnosing tissue or
 claiming a causal mechanism. Do not mark the review complete without a person's
-actual inspection. The final audit reports the count of nonempty reason fields.
+actual inspection. After a person confirms a row, set `review_status` to
+`human_confirmed`. The audit counts only that explicit status with a nonempty
+reason as completed human review.

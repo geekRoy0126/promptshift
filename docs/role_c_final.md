@@ -25,7 +25,7 @@ fine-tuning implementation or a human's confirmation of failure explanations.
 | Assess click location and correction | BUSI 2 models, 33 settings, 8,514 records | Five corrections yield B .8984 / H .8974 under GT oracle feedback |
 | Compare prompt-free methods | BUSI U-Net and classical on identical 129-image test set | U-Net .8251, classical .1582; checkpoint chosen on validation at epoch 50 |
 | Analyze uncertainty | Image bootstrap and paired tests; committed CSVs | Seed means within images, image resampling, within-family Holm adjustment |
-| Identify failure behavior | Six ranked panels linked to raw records | Visible clipping, wrong-region selection and undersegmentation; human sign-off pending |
+| Identify failure behavior | Six ranked panels linked to raw records | Visible clipping, wrong-region selection and undersegmentation; descriptions confirmed by Jiani He on December 7 |
 | Provide an interactive prototype | Real SAM/MedSAM HTTP validation on two boxes; outputs committed | Local interface, no GT Dice, no permanent public deployment |
 
 First sampled box-jitter crossover below U-Net is 20% for ViT-H and MedSAM.
@@ -97,7 +97,7 @@ This handoff is ready; it is not evidence that the unprovided runs were executed
 - [x] Six panels visually rechecked and linked to a team review guide.
 - [x] Demo startup, limitations and historical real-weight evidence documented.
 - [x] Exported demo images corrected to actual PNG without changing RGB pixels.
-- [ ] A person reviews and fills the six original failure review rows.
+- [x] Jiani He confirmed the six case descriptions in chat on December 7; reviewer name and date are recorded in the table.
 - [ ] Role A supplies full fine-tuning results for validation and integration.
 - [ ] Dataset owners supply missing COCO/ISIC, Kvasir ViT-H and non-BUSI baselines, or obtain agreement on reduced scope.
 - [ ] Team confirms instructor dataset access and records the final source revision.

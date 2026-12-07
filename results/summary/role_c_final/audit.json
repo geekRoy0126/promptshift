@@ -1,5 +1,5 @@
 {
-  "scope": "Reanalysis of committed evidence; no new GPU inference or human review",
+  "scope": "Reanalysis of committed evidence; no new GPU inference. Description confirmation is separately recorded in review.csv.",
   "statistical_unit": "image, seeds averaged first",
   "bootstrap": {
     "n": 2000,
@@ -64,7 +64,7 @@
     }
   },
   "failure_records_checked": 6,
-  "human_failure_reviews_completed": 0,
+  "human_failure_reviews_completed": 6,
   "phase3_finetuning_results": "pending; not included in scores",
   "raw_sha256": {
     "results/raw/c_busi_box/sam_vit_b.csv": "8aac1141dd0e816ae596d6d862061e8f2d15683acf50d74172c234bdb9e2f68c",
@@ -74,5 +74,11 @@
     "results/raw/c_busi_clicks/sam_vit_h.csv": "343f0e6001fec32ad73aab9f3e0a927414a6d9f598a3423503f36c247af98dac",
     "results/raw/c_busi_box/unet.csv": "fdf75531869d0670ceacf2d47d67c49e940928d7949ade439d077bbd0abc1afa",
     "results/raw/c_busi_box/classical.csv": "b25b9f2b5e88b1054e23742826590f49149b3a8923dc378a06d38997988aca13"
+  },
+  "assisted_failure_reviews_recorded": 0,
+  "failure_description_confirmation": {
+    "reviewer": "Jiani He",
+    "date": "2026-12-07",
+    "basis": "Explicit confirmation of six descriptions in chat"
   }
 }
