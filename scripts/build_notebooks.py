@@ -649,6 +649,75 @@ NOTEBOOKS["P3_01_medsam_decoder_ft"] = [
 ]
 
 
+NOTEBOOKS["P3_02_kvasir_stats_and_galleries"] = [
+    md(
+        "# P3_02 · Kvasir statistics and failure galleries (Run all)\n\n"
+        "1. Kvasir statistics and figures with all models: SAM ViT-B, SAM ViT-H, MedSAM, U-Net "
+        "and the classical baseline (`configs/p1_kvasir_pilot.yaml` → "
+        "`<Drive>/results/summary/p1_kvasir_pilot/`).\n"
+        "2. Failure gallery by category (small object, low contrast, blurry boundary) for "
+        "SAM ViT-B, SAM ViT-H and MedSAM on Kvasir.\n"
+        "3. The same gallery for MedSAM and the three fine-tuned decoders "
+        "(`configs/p3_medsam_ft.yaml` → `summary/p3_kvasir_ft/gallery/`).\n\n"
+        "Uses only results already on Drive (P1_run_all and P3_01); the galleries rerun the "
+        "models on about 6 images. About 10–15 min on a T4. Needs P1_run_all and P3_01 first. "
+        "At the end a zip is downloaded: give it to Claude Code.\n\n" + PREREQ
+    ),
+    params(
+        'RUN_REF = "main"\n'
+        "RUN_STATS = True  # part 1\n"
+        "RUN_GALLERIES = True  # parts 2 and 3\n"
+    ),
+    setup(),
+    code(
+        "from promptshift.paths import get_paths\n\n"
+        "check_gpu()\n"
+        "paths = get_paths().ensure()\n"
+        'run("scripts/download_weights.py", "--model", "sam_vit_b", "--model", "sam_vit_h",\n'
+        '    "--model", "medsam")\n'
+        'run("scripts/download_data.py", "--dataset", "kvasir_seg")\n'
+        'raw = paths.raw_results / "p1_kvasir_pilot"\n'
+        'for f in ["sam_vit_b", "sam_vit_h", "medsam", "unet", "classical"]:\n'
+        '    print(f"{f:10s}", "ok" if (raw / f"{f}.csv").is_file() else "MISSING")\n'
+        'for v in ["out20", "out50", "sym50"]:\n'
+        '    w = paths.weights / "finetuned" / f"medsam_ft_{v}.pt"\n'
+        '    print(w.name, "ok" if w.is_file() else "MISSING (run P3_01 first)")\n'
+    ),
+    md("# Part 1 · Kvasir statistics and figures (all models)"),
+    code(
+        "import pandas as pd\n"
+        "from IPython.display import Image, display\n\n"
+        "if RUN_STATS:\n"
+        '    run("scripts/analyze_results.py", "--config", "configs/p1_kvasir_pilot.yaml")\n'
+        '    out = paths.summary_results / "p1_kvasir_pilot"\n'
+        '    display(pd.read_csv(out / "integrity.csv"))\n'
+        '    display(pd.read_csv(out / "dice_drop.csv").round(4))\n'
+        '    display(Image(str(out / "box_jitter.png"), width=700))\n'
+    ),
+    md("# Part 2 · Failure gallery: SAM ViT-B, SAM ViT-H, MedSAM"),
+    code(
+        "if RUN_GALLERIES:\n"
+        '    run("scripts/make_gallery.py", "--config", "configs/p1_kvasir_pilot.yaml",\n'
+        '        "--models", "sam_vit_b", "sam_vit_h", "medsam")\n'
+        '    display(Image(str(paths.summary_results / "p1_kvasir_pilot/gallery/gallery.png"),\n'
+        "                  width=900))\n"
+    ),
+    md("# Part 3 · Failure gallery: MedSAM and the fine-tuned decoders"),
+    code(
+        "if RUN_GALLERIES:\n"
+        '    run("scripts/make_gallery.py", "--config", "configs/p3_medsam_ft.yaml")\n'
+        '    display(Image(str(paths.summary_results / "p3_kvasir_ft/gallery/gallery.png"),\n'
+        "                  width=900))\n"
+    ),
+    md("# Part 4 · Export"),
+    code('EXP_ID = "kvasir_stats_galleries"\n'),
+    export_cell(
+        '[paths.summary_results / "p1_kvasir_pilot", paths.summary_results / "p3_kvasir_ft"]',
+        "P3_02",
+    ),
+]
+
+
 def _body(name: str, start: int, stop: int | None = None) -> list[dict]:
     """Cells of one notebook without its title, parameters and setup (or a slice of them)."""
     return NOTEBOOKS[name][start:stop]
