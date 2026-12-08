@@ -116,6 +116,11 @@ Dataset/model runs below require the full installation.
 
 ## Experiment notebooks and reproduction
 
+Colab links:
+
+- [P1_run_all (Kvasir: setup, data check, parity, box experiment, U-Net)](https://colab.research.google.com/drive/1L1JT6Ilmj2-RT3loRcDgdNbrIRbA8CC7?usp=sharing)
+- [P2_run_all (COCO and ISIC box experiments, ISIC U-Net)](https://colab.research.google.com/github/geekRoy0126/promptshift/blob/main/notebooks/P2_run_all.ipynb)
+
 Open notebooks from this repository in Colab. Set the notebook's source reference
 to the final submitted revision when reproducing, and record its value in outputs.
 Run setup before model experiments. Data/checkpoints/results are not embedded in
@@ -191,7 +196,17 @@ not. The [BUSI best U-Net checkpoint](https://drive.google.com/file/d/1rjD_kWkNR
 with link-viewer access (97,920,011 bytes); save it under
 `checkpoints/c_busi_box/unet_best.pt` in the configured storage root. Its SHA-256
 is `1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9`.
-Download links for the Kvasir/ISIC U-Nets and tuned decoders remain owner handoff items.
+Other team checkpoints (Google Drive, anyone with the link can view; use **Download**):
+
+| Checkpoint | Save as (under the storage root) | Size (bytes) |
+|---|---|---:|
+| [Kvasir best U-Net](https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view) | `checkpoints/p1_kvasir_pilot/unet_best.pt` | 97,920,011 |
+| [ISIC best U-Net](https://drive.google.com/file/d/113h4t2UtMFIkYbr5-WSa9G8bgs7wP63F/view) | `checkpoints/p2_isic_box/unet_best.pt` | 97,920,011 |
+| [MedSAM decoder `out20`](https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view) | `weights/finetuned/medsam_ft_out20.pt` | 16,280,127 |
+| [MedSAM decoder `out50`](https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view) | `weights/finetuned/medsam_ft_out50.pt` | 16,280,127 |
+| [MedSAM decoder `sym50`](https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view) | `weights/finetuned/medsam_ft_sym50.pt` | 16,280,127 |
+
+Command line: `gdown --fuzzy '<link>' -O <storage root>/<path>`.
 CSV-only reproduction works without checkpoints. See the handoff document for
 expected paths and the distinction between sources, results and model weights.
 
