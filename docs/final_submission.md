@@ -37,9 +37,10 @@ datasets retain image-level statistics. No GPU inference is performed by this au
 
 ## Remaining handoff items
 
-1. **Team checkpoint access:** provide the actual best U-Net and tuned-decoder
-   files or explain retraining as the chosen reproduction route. Add any required
-   download links and hashes to `data_and_checkpoint_access.md`.
+1. **Team checkpoint access:** BUSI best U-Net now has verified link-viewer access
+   and a matching historical SHA-256; see `data_and_checkpoint_access.md`. Supply
+   the remaining Kvasir/ISIC U-Net and tuned-decoder files or document retraining
+   as the chosen reproduction route.
 2. **Dataset handoff acceptance:** public source URLs and exact reconstruction are
    in the README. If the instructor requires a team-hosted cloud mirror, supply
    an approved accessible mirror. No unsupported sharing claim is made.

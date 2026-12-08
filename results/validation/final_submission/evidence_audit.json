@@ -237,7 +237,7 @@
   "coco_instances": 1000,
   "coco_source_images": 872,
   "pending": [
-    "Team checkpoint download links",
+    "Remaining Kvasir/ISIC U-Net and tuned-decoder download links (BUSI U-Net shared)",
     "Final report/presentation integration",
     "New mask-overlay gallery requires image/weight access; numerical expansion exists"
   ]

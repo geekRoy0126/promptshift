@@ -187,8 +187,11 @@ and [MedSAM](https://github.com/bowang-lab/MedSAM) repositories are the sources.
 Dataset-specific U-Net checkpoints and three fine-tuned MedSAM decoders are
 team-generated artifacts, not these official pretrained weights. Their training
 metadata/hashes and result CSVs are committed, but the large checkpoint bytes are
-not. Team download links have not been supplied in the repository; the owner must
-provide them if direct pretrained inference, rather than retraining, is required.
+not. The [BUSI best U-Net checkpoint](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) is available
+with link-viewer access (97,920,011 bytes); save it under
+`checkpoints/c_busi_box/unet_best.pt` in the configured storage root. Its SHA-256
+is `1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9`.
+Download links for the Kvasir/ISIC U-Nets and tuned decoders remain owner handoff items.
 CSV-only reproduction works without checkpoints. See the handoff document for
 expected paths and the distinction between sources, results and model weights.
 

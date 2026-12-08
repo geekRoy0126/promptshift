@@ -101,7 +101,8 @@ public dataset sources versus unpublished team checkpoint download links.
 - [x] Jiani He confirmed the six case descriptions in chat on December 7; reviewer name and date are recorded in the table.
 - [x] Full fine-tuning results are committed with Kvasir and BUSI summaries.
 - [x] COCO/ISIC and Kvasir ViT-H/U-Net outputs are integrated; COCO baselines are outside this test-only evaluation.
-- [ ] Team confirms instructor access to public data sources or supplies any required mirror, provides team checkpoint download links, and records the final source revision.
+- [x] BUSI best U-Net download link shared read-only; size and SHA-256 match the historical export manifest.
+- [ ] Team confirms instructor access to public data sources or supplies any required mirror, provides remaining Kvasir/ISIC U-Net and tuned-decoder download links, and records the final source revision.
 - [ ] Team finalizes its objectives-versus-results discussion and each member's contribution record.
 
 The assignment requires a functional implementation, comprehensive documentation,
