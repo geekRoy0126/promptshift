@@ -1,0 +1,18 @@
+{
+  "verified_date": "2026-12-08",
+  "artifact": "BUSI best U-Net",
+  "file_id": "1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI",
+  "url": "https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view",
+  "expected_path": "checkpoints/c_busi_box/unet_best.pt",
+  "size_bytes": 97920011,
+  "sha256": "1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9",
+  "historical_manifest": "results/phase2_export_manifest.json",
+  "historical_hash_matches": true,
+  "drive_permission": {
+    "type": "anyone",
+    "role": "reader",
+    "allowFileDiscovery": false
+  },
+  "verification": "Drive permission metadata and file checksum metadata; full download not repeated",
+  "selected_epoch": 50
+}

@@ -1,141 +1,245 @@
-# promptshift
+# PromptShift
 
-**How robust are SAM and MedSAM to imperfect prompts?** CS 5330 Team 04 (Ruoyu Wang, Hao Wang, Jiani He).
+**How robust are SAM and MedSAM to imperfect prompts?** CS5330 Team 04: Ruoyu Wang, Hao Wang and Jiani He.
 
-Promptable segmentation models are usually evaluated with near-perfect box prompts taken from the ground truth. We perturb the prompts on purpose (box shift, box scale, click offset), measure the Dice drop of SAM ViT-B, SAM ViT-H and MedSAM, and compare against a supervised U-Net that needs no prompt.
+Users provide imperfect boxes and points. We measure the resulting segmentation
+changes, compare against prompt-free baselines, and test whether training MedSAM's
+mask decoder with noisy boxes improves robustness. The project includes reusable
+loaders, prompt simulation, model wrappers, fixed splits, evaluation, statistical
+analysis and a local Gradio comparison prototype.
 
-Phase 1 = the full framework plus a pilot on Kvasir-SEG.
+## Final status
 
-## Status
+As of December 8, 2026, the repository contains original-model box experiments on
+**all four datasets**, BUSI click experiments, three medical-dataset baselines,
+and three MedSAM decoder fine-tuning variants evaluated on Kvasir and BUSI.
+Raw predictions, training logs, provenance, statistics and figures are committed.
+This is an experimental implementation; no clinical validation or human click study
+is claimed. Final report and presentation integration remains a team deliverable.
 
-Verified BUSI and teammate Kvasir box results are available. Phase 2 Role C additions and remaining dependencies are tracked in [the progress report](docs/phase2_role_c_progress.md). The legacy generated table below has not yet been rebuilt for all datasets.
+| Dataset | Test samples | Original prompted models | Prompted records | Prompt-free baselines |
+|---|---|---|---:|---|
+| Kvasir-SEG | 200 images | SAM ViT-B, SAM ViT-H, MedSAM | 14,400 | U-Net .8958; classical .3640 |
+| BUSI | 129 images | SAM ViT-B, SAM ViT-H, MedSAM | 9,288 | U-Net .8251; classical .1582 |
+| ISIC 2018 | 519 images | SAM ViT-B, SAM ViT-H, MedSAM | 37,368 | U-Net .9044; classical .6728 |
+| COCO val2017 | 1,000 instances from 872 source images | SAM ViT-B, SAM ViT-H, MedSAM | 72,000 | Not evaluated on this test-only subset |
 
-## Run on Colab
+Each original model receives 24 box configurations per sample: six jitter levels
+with three seeds, plus six scaling factors with one seed. These are repeated
+sample/model/prompt records, not that many independent images.
 
-The repo is public, so no token is needed. For each notebook in order: *File → Open notebook → GitHub* → `geekRoy0126/promptshift` → `notebooks/…`; *Runtime → Change runtime type → T4 GPU*; *Runtime → Run all*. (If the repo is made private again: add a read-only GitHub token as the Colab secret `GH_TOKEN` with *Notebook access* on; the setup cell then uses it. Never paste a token into a cell or a file.)
+Additional completed experiments:
 
-**Easiest: open `notebooks/P1_run_all.ipynb` and Run all.** It runs the five steps below in one session (one setup, one results zip at the end, about 1.5–2.5 h, resumable). The single notebooks do the same steps one at a time.
+- **BUSI points:** 8,514 records for SAM B/H. Five point offsets and correction
+  rounds 0–5 are separate tests, each with three seeds. Five corrections mean one
+  initial point plus five additional clicks per object. Ground truth selects the
+  simulated feedback. Final Dice is .8984 / .8974 after five corrections.
+- **MedSAM decoder fine-tuning:** outward-20 control, outward-50 and symmetric-50
+  variants, trained on Kvasir train with validation-only checkpoint selection.
+  Kvasir evaluations contain 19,200 rows; BUSI transfer evaluations contain 12,384,
+  each including a rerun of unchanged MedSAM. These reference reruns overlap the
+  original-model evaluation and are not additional independent cohorts.
+- **Failure analysis:** six BUSI descriptions confirmed by Jiani He; a Kvasir
+  mask-overlay gallery for SAM B/MedSAM; cached-feature category statistics and
+  numerical case galleries expanded to SAM H and all decoder variants.
+- **Gradio demo:** historical real SAM/MedSAM HTTP validation on two BUSI boxes,
+  plus separate mock HTTP input checks. Genuine PNG outputs and export provenance
+  are retained. The interface is local, not a permanent public service.
 
-| Notebook | What it does | Time (T4, rough) |
+See [cross-dataset findings](docs/cross_dataset_results.md),
+[full comparison table](reports/tables/cross_dataset.md),
+[fine-tuning results](docs/phase3_role_a.md),
+[ISIC results](docs/isic_phase3_results.md), and
+[final submission checklist](docs/final_submission.md).
+
+## Main findings and limits
+
+SAM ViT-H has the smallest **mean Dice decline from exact boxes to 20% jitter**
+among the original models on these four cohorts. This particular robustness
+measure is not a claim that it wins every prompt condition or absolute Dice score.
+MedSAM has the highest exact-box Dice on the three medical datasets, but tight
+boxes cause large losses. Symmetric-noise decoder fine-tuning reduces its Kvasir
+20%-jitter drop from .137 to .016 and BUSI drop from .118 to .014. On BUSI this
+comes with about .019 lower exact-box Dice. See the result tables for intervals.
+
+BUSI and ISIC are seen by MedSAM; Kvasir is listed as external in its training
+paper, with cross-dataset image overlap not checked. COCO is absent from MedSAM's
+medical training list; SAM's own pretraining overlap was not audited. Comparisons
+between natural and medical cohorts are descriptive, not causal domain effects.
+U-Net and decoder variants each use one training seed. Crossovers with U-Net are
+sampled mean-curve crossings, not clinical or statistical thresholds.
+
+For **COCO**, point estimates weight instances equally after averaging prompt
+seeds. Confidence intervals resample **872 whole source-image clusters**, retaining
+all instances within a sampled image. Paired Wilcoxon tests use source-image mean
+scores; Holm adjustment is across levels within each model pair/perturbation.
+`n_images` and `n_instances` are separate output fields. No image-independence claim
+is made for instances from the same image. Other datasets use image bootstrap.
+
+## Environment setup
+
+GPU inference/training is easiest in Colab with its supplied PyTorch/CUDA build.
+Keep the runtime's torch/torchvision pair, install the repository dependencies,
+and select T4 or another compatible GPU. In a fresh local Python 3.10+ environment:
+
+```bash
+git clone https://github.com/geekRoy0126/promptshift.git
+cd promptshift
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch torchvision
+python -m pip install -e ".[dev,demo]"
+```
+
+Use the appropriate PyTorch build for the machine. `pyproject.toml` lists the Python
+packages; torch/torchvision are installed separately. Optional packages such as
+MONAI are only used by extra checks. Dependencies include NumPy, SciPy, pandas,
+PyYAML, Pillow, matplotlib, OpenCV, scikit-image, pycocotools,
+segmentation-models-pytorch, segment-anything, gdown and kagglehub. Gradio is an
+optional demo dependency. Dataset downloads or dependency installation need network.
+
+For statistics only, no GPU, dataset images or weights are needed:
+
+```bash
+python -m pip install numpy pandas scipy matplotlib pyyaml pillow
+export PYTHONPATH="$PWD/src"
+export MPLCONFIGDIR=/tmp/promptshift-matplotlib
+python scripts/analyze_kvasir_phase3.py
+python scripts/analyze_results.py --config configs/p2_coco_box.yaml
+python scripts/summarize_cached_galleries.py
+python scripts/make_cross_dataset_table.py
+```
+
+The COCO command regenerates cluster-aware CSVs and plots. Do not replace it with
+an older source snapshot that treated every annotation as an independent image.
+Dataset/model runs below require the full installation.
+
+## Experiment notebooks and reproduction
+
+Open notebooks from this repository in Colab. Set the notebook's source reference
+to the final submitted revision when reproducing, and record its value in outputs.
+Run setup before model experiments. Data/checkpoints/results are not embedded in
+notebooks. Saved result CSVs permit CPU analysis without rerunning GPU work.
+
+| Workflow | Notebook or command |
+|---|---|
+| Data, model weights and parity checks | `P1_00_setup_colab`, `P1_01_data_check`, `P1_02_medsam_parity` |
+| Kvasir original models and U-Net | `P1_03_kvasir_box_pilot`, `P1_04_unet_kvasir`; combined `P1_run_all` |
+| COCO original models | `P2_run_all` with COCO selected; retain the fixed 1,000-instance test split |
+| BUSI boxes, points, baselines/demo | `C_01_busi_analysis`, `C_02_busi_clicks`, `C_03_busi_baselines_demo` |
+| ISIC original models and U-Net | `P3_01_isic_box`, `P3_02_isic_unet`, `P3_03_isic_analysis` |
+| MedSAM decoder training and Kvasir/BUSI evaluation | `P3_01_medsam_decoder_ft` |
+| Real-image Kvasir mask-overlay galleries | `P3_02_kvasir_stats_and_galleries`; needs images, SAM weights and tuned decoder checkpoints |
+| CSV-only Kvasir statistics | `python scripts/analyze_kvasir_phase3.py` |
+| CSV-only ISIC statistics | `P3_03_isic_analysis.ipynb` in a CPU runtime, using the supplied box/baseline archives |
+| CSV-only COCO statistics | `python scripts/analyze_results.py --config configs/p2_coco_box.yaml` |
+| CSV-only fine-tuning statistics | `python scripts/analyze_results.py --config configs/p3_medsam_ft.yaml` and `--config configs/p3_busi_ft.yaml` |
+| BUSI evidence audit | `python scripts/audit_role_c_final.py` |
+| Cached-feature category tables and numerical galleries | `python scripts/summarize_cached_galleries.py` |
+| Final cross-dataset table | `python scripts/make_cross_dataset_table.py` |
+| Demo | `python scripts/demo.py`; see [demo instructions](docs/demo_reproduction.md) |
+
+Generated shared notebooks come from `scripts/build_notebooks.py`. ISIC notebooks
+retain the provided source snapshot and have separate reproduction notes in
+`docs/isic_phase3_results.md`. Training checkpoints are selected using validation
+results, never test scores. No missing results should be filled with mock scores.
+
+## Public dataset access
+
+The inputs are public research datasets. The links below identify the data used;
+fixed subsets and preprocessing are in this repository. A private Drive path is
+not a public download link. No new public redistribution or change of sharing
+permissions is performed by the code.
+
+| Dataset | Source and contents | Project split and structure |
 |---|---|---|
-| `P1_00_setup_colab` | weights (SAM ViT-B / ViT-H, MedSAM, checksums verified) and data (Kvasir-SEG, COCO and ISIC annotations, BUSI) to Drive; records Colab versions | 10–15 min |
-| `P1_01_data_check` | `check_data.py` for all four datasets on Colab; split files and `docs/data_stats.md` must match the repo | 15–20 min |
-| `P1_02_medsam_parity` | MedSAM vs. official script (Dice ≥ 0.99) and SAM ViT-B / ViT-H vs. `SamPredictor` (identical) on GPU | 5 min |
-| `P1_03_kvasir_box_pilot` | Kvasir pilot: 200 test images × 3 models × 24 configs; integrity check; report tables; qualitative examples; downloads a results zip | 30–60 min |
-| `P1_04_unet_kvasir` | U-Net baseline: train on 700 images (60 epochs, resumable), pick best val Dice, test on the same 200 images; downloads a results zip | 20–30 min |
+| Kvasir-SEG | [Official dataset](https://datasets.simula.no/kvasir-seg/), [image/mask ZIP](https://datasets.simula.no/downloads/kvasir-seg.zip) | 1,000 image/mask pairs; 700/100/200; `data/kvasir_seg/Kvasir-SEG/{images,masks}` |
+| BUSI | [Public dataset source](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset) | 646 retained lesion images; 452/65/129; `data/busi/Dataset_BUSI_with_GT/{benign,malignant,normal}` |
+| ISIC 2018 Task 1 | [Official access page](https://challenge.isic-archive.com/data/), [training masks](https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1_Training_GroundTruth.zip), [training images](https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1-2_Training_Input.zip) | Official training data re-split 1,816/259/519; `data/isic2018/ISIC2018_Task1*` |
+| COCO val2017 | [Official downloads](https://cocodataset.org/#download), [annotations](https://images.cocodataset.org/annotations/annotations_trainval2017.zip), [images](https://images.cocodataset.org/zips/val2017.zip) | Evaluation-only 1,000 non-crowd instances from 872 images; `data/coco_val2017/{annotations,val2017}` |
 
-Each notebook starts with a parameters cell and a shared setup cell (mount Drive, fetch the repo (with `GH_TOKEN` if set), `pip install -e .`). Data, weights and results live in `MyDrive/cs5330/cs5330/promptshift/`; rerunning a notebook skips finished work, so after a disconnect just *Run all* again. The notebooks are generated by `scripts/build_notebooks.py`: edit that, then run it.
+Download with `python scripts/download_data.py --dataset DATASET` (dataset names
+are `kvasir_seg`, `busi`, `isic2018`, `coco_val2017`). Providers may require account
+access or acceptance of terms. The script prints archive hashes. Never commit
+provider credentials. `splits/*.json` supplies the exact train/validation/test IDs.
 
-## Local setup (code and CPU smoke tests only)
+Preprocessing: masks are binarized at gray >127 and tiny components below 0.001
+of image area are removed. BUSI excludes the normal class, unions multiple masks
+and removes one byte-identical duplicate. COCO retains non-crowd instances with
+annotation area at least 1% of the image, sampled with seed 42; disconnected mask
+fragments stay one instance. Model-specific resizing follows the shared wrappers.
+See [data statistics](docs/data_stats.md), [leakage audit](docs/leakage.md), and
+[dataset/checkpoint handoff](docs/data_and_checkpoint_access.md) for details.
+
+The assignment requests accessible datasets and cloud storage for large files.
+Public source links and exact reconstruction instructions are provided here.
+If the instructor requires a team-hosted mirror rather than original sources,
+the team must supply that approved link and confirm access. This repository does
+not claim a private Drive folder has already been shared with the instructor.
+
+## Weights and checkpoints
+
+Official SAM/MedSAM weights: run
+`python scripts/download_weights.py --model sam_vit_b --model sam_vit_h --model medsam`.
+The script verifies recorded checksums. The [SAM](https://github.com/facebookresearch/segment-anything)
+and [MedSAM](https://github.com/bowang-lab/MedSAM) repositories are the sources.
+
+Dataset-specific U-Net checkpoints and three fine-tuned MedSAM decoders are
+team-generated artifacts, not these official pretrained weights. Their training
+metadata/hashes and result CSVs are committed, but the large checkpoint bytes are
+not. The [BUSI best U-Net checkpoint](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) is available
+with link-viewer access (97,920,011 bytes); save it under
+`checkpoints/c_busi_box/unet_best.pt` in the configured storage root. Its SHA-256
+is `1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9`.
+Download links for the Kvasir/ISIC U-Nets and tuned decoders remain owner handoff items.
+CSV-only reproduction works without checkpoints. See the handoff document for
+expected paths and the distinction between sources, results and model weights.
+
+## Code organization and tests
+
+| Module or script family | Responsibility |
+|---|---|
+| `src/promptshift/data/`, `scripts/download_data.py`, `scripts/check_data.py` | Dataset access, masks, preprocessing and split validation |
+| `src/promptshift/prompts/`, `scripts/make_debug_prompts.py` | Reproducible box/point perturbations |
+| `src/promptshift/models/`, `scripts/model_parity.py`, `scripts/download_weights.py` | SAM/MedSAM wrappers, embedding handling and official-path checks |
+| `src/promptshift/baselines/`, `scripts/train_unet.py`, `scripts/run_classical.py` | Prompt-free training and evaluation |
+| `src/promptshift/finetune/`, `scripts/finetune_medsam.py` | Frozen-encoder MedSAM decoder training |
+| `scripts/run_experiment.py`, `scripts/run_click_experiment.py` | Inference grids, resume and point traces |
+| `src/promptshift/analysis/`, `scripts/analyze_results.py`, `scripts/analyze_click_results.py`, `scripts/summarize_busi_phase2.py`, `scripts/compare_busi_kvasir.py` | Metrics, uncertainty, paired comparisons and plots |
+| `scripts/make_gallery.py`, `scripts/summarize_cached_galleries.py`, `scripts/make_failure_cases.py` | Image-based or cached numerical failure analysis |
+| `scripts/demo.py`, `scripts/validate_real_demo.py`, `scripts/validate_demo_ui.py` | Local interface and real/mock validation |
+| `scripts/make_cross_dataset_table.py`, `scripts/audit_role_c_final.py`, `scripts/audit_final_submission.py` | Final tables and evidence audits |
 
 ```bash
-conda create -n promptshift python=3.11 -y
-conda activate promptshift
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu   # needed from P1-6 on
-pip install -e ".[dev]"
 ruff check .
-pytest -q            # fast, offline (mock model only)
-pytest -q -m slow    # real-weight tests; skip if weights are missing
+pytest -q
+pytest -q -m slow  # requires real weights/data; inspect skipped tests
 ```
 
-## Results
+December 8 CPU checks: **237 passed, 4 optional MONAI checks skipped, 3 real-weight
+slow tests deselected**. Modified Python modules pass Ruff. Whole-repository Ruff
+still reports pre-existing style findings in imported ISIC notebooks and the legacy
+Kvasir analysis script; see `docs/final_submission.md`.
 
-Verified results are summarized below. These are completed Phase 2 experiments,
-not completed Phase 3 fine-tuning results.
+Mock tests validate software behavior, not model accuracy. Record optional skips,
+versions and source revision with final checks. Model inference is not rerun by
+CPU analysis scripts. COCO has no trained baseline in this evaluation; it is a
+scope choice, not proof a baseline cannot be trained on the full COCO dataset.
 
-| Dataset and setting | Model | Mean Dice |
-|---|---|---:|
-| BUSI, exact box | SAM ViT-B / ViT-H / MedSAM | .8229 / .8573 / .9315 |
-| BUSI, no prompt | U-Net / classical | .8251 / .1582 |
-| BUSI, initial point plus 5 oracle corrections per object | SAM ViT-B / ViT-H | .8984 / .8974 |
-| Kvasir, exact box | SAM ViT-B / MedSAM | .9190 / .9692 |
+## Team contributions
 
-BUSI box and click runs contain 17,802 prompted image-level records; the teammate's
-Kvasir box run adds 9,600. The total 27,402 counts repeated image/model/prompt
-configurations, not unique images. Oracle clicks use ground truth; BUSI is seen
-by MedSAM. These data do not establish natural-to-medical generalization.
+| Member | Recorded work and source |
+|---|---|
+| Ruoyu Wang | Shared framework, Kvasir/COCO experiments, decoder fine-tuning and category gallery. See [Phase 3 work](docs/phase3_role_a.md) and PRs #5, #7, #8, #10, #11. |
+| Hao Wang | ISIC box experiments, U-Net/classical baseline and exported analysis, credited in [ISIC results](docs/isic_phase3_results.md). Shared training implementations are reused by dataset owners. |
+| Jiani He | BUSI box/click experiments, baseline execution using shared trainers, statistical analysis, failure descriptions and Gradio validation. See [Role C record](docs/role_c_final.md) and PRs #2, #3, #4, #6, #9. |
 
-See [Role C final evidence and open items](docs/role_c_final.md),
-[BUSI results and statistics](docs/role_c_phase2_results.md),
-[reviewable failure cases](docs/role_c_failure_review.md), and
-[demo startup and validation](docs/demo_reproduction.md).
-
-**All four datasets (Kvasir, BUSI, ISIC 2018, COCO), three models:** see
-[cross-dataset results](docs/cross_dataset_results.md) and the table
-`reports/tables/cross_dataset.md` (`python scripts/make_cross_dataset_table.py`).
-SAM ViT-H is the most robust to box jitter on every dataset; MedSAM has the best
-exact-box Dice on medical images but the largest drop at 20 % jitter.
-
-Recheck committed BUSI results without GPU inference (requires the analysis dependencies):
-
-```bash
-python scripts/audit_role_c_final.py
-```
-
-The audit checks grids, duplicates, baseline cohorts, recomputed Dice curves and
-bootstrap intervals, and the provenance of the six selected failure panels.
-It does not substitute for a fresh full inference run.
-
-### Dataset access and structure
-
-BUSI source: [Breast Ultrasound Images Dataset on Kaggle](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset).
-The existing downloader is `python scripts/download_data.py --dataset busi`.
-An archive or mirror may require its provider's authentication. The team must
-verify instructor access to its submitted dataset link before final submission;
-a personal Drive path alone does not demonstrate access.
-
-Expected BUSI layout is `<storage>/data/busi/Dataset_BUSI_with_GT/`, with
-`benign/`, `malignant/`, and `normal/` directories containing image and mask PNGs.
-The shared loader drops 133 normal images, unions multiple masks for one image,
-and removes one byte-identical duplicate, yielding 646 lesion images. The committed
-split is 452 train / 65 validation / 129 test images. Patient IDs are unavailable.
-See [data statistics](docs/data_stats.md) and [training overlap](docs/leakage.md)
-for the other datasets and limitations. Dataset bytes and model checkpoints are
-not stored in this Git repository.
-
-
-## Repository layout
-
-```
-src/promptshift/   data loaders, prompt simulator, model wrappers, metrics, runner,
-                   baselines (U-Net, classical), analysis (statistics, figures)
-scripts/           command-line entry points (download, check, run, train, figures, tables)
-notebooks/         Colab notebooks P1_*, C_*, P3_* (generated by scripts/build_notebooks.py)
-configs/           default.yaml + experiment configs
-splits/            fixed train/val/test splits (committed)
-results/           small result CSVs (raw/, summary/, parity/)
-reports/, figures/ Phase 1 report (generated tables) and figures
-docs/              data statistics, leakage check
-tests/             pytest (fast, offline by default; -m slow needs weights)
-```
+The final documentation distinguishes shared implementations from experiment
+execution. Git commits and PRs preserve integration history; the individual
+contributors should confirm the final attribution before submission.
 
 ## AI use
 
-AI assistance (Claude Code) was used for this project and is disclosed to the course staff; the per-task AI usage log and contribution record are kept by the team.
-
-## Role C workflow
-
-BUSI experiment, dataset-independent analysis, ranked failure-case review and a local
-SAM/MedSAM demo: see [the Role C guide](docs/role_c.md). Start with
-`notebooks/C_01_busi_analysis.ipynb` after setup. The completed T4 experiment and
-verified BUSI scores are documented in [Role C results](docs/role_c_results.md).
-
-Phase 2: use `C_02_busi_clicks.ipynb` for point offsets and corrective clicks, and
-`C_03_busi_baselines_demo.ipynb` for BUSI U-Net/classical baselines and real-model
-demo validation. See [the click protocol](docs/role_c_click_protocol.md) and
-[the cross-dataset analysis](docs/phase2_role_c_progress.md).
-
-Completed November 20: [BUSI Phase 2 results](docs/role_c_phase2_results.md),
-including full click runs, 60-epoch U-Net training, classical baseline and real demo validation.
-
-## Phase 3 (Role A)
-
-See [Phase 3: decoder fine-tuning and failure gallery](docs/phase3_role_a.md).
-
-- **RQ5, MedSAM decoder fine-tuning:** `notebooks/P3_01_medsam_decoder_ft.ipynb` trains three
-  decoder variants on Kvasir train (`configs/p3_medsam_ft.yaml`; the encoders stay frozen) and
-  evaluates them against unchanged MedSAM on the Kvasir test split. Optionally it also runs on
-  BUSI. Result: symmetric box noise (`medsam_ft_sym50`) cuts the Kvasir Dice drop at 20 % jitter
-  from 0.137 to 0.016.
-- **Failure gallery by category** (small object, low contrast, blurry boundary):
-  `python scripts/make_gallery.py` → `results/summary/p1_kvasir_pilot/gallery/`.
+AI assistance was used and is disclosed to the course staff. The team maintains
+its usage and contribution record. Final scientific conclusions and submitted
+materials remain the team's responsibility.

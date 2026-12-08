@@ -6,7 +6,8 @@ Inputs:
 - ISIC 2018: 519 test images; summary in `results/summary/p2_isic_box/`, see `docs/isic_phase3_results.md`.
 - COCO val2017: 1000 sampled instances; summary in `results/summary/p2_coco_box/`.
 
-Every dataset uses the same prompt grid: box jitter 0–50 % with 3 seeds, and box scale 0.8–1.5. Each model gets 24 prompts per image.
+Every dataset uses the same prompt grid: box jitter 0–50 % with 3 seeds, and box scale 0.8–1.5. Each model gets 24 prompts per medical image or COCO instance. COCO contains
+1,000 instances from 872 source images, not one instance per unique image.
 
 The full table is in [`reports/tables/cross_dataset.md`](../reports/tables/cross_dataset.md). Rebuild it with `python scripts/make_cross_dataset_table.py`.
 
@@ -23,9 +24,16 @@ MedSAM was trained on BUSI and ISIC 2018 (*seen*, `docs/leakage.md`). Its scores
 
 The values are the drop in mean Dice from the exact box to 20 % jitter. The 95 % bootstrap CIs are in the full table.
 
+## Statistical units
+
+Medical cohorts use image-level bootstrap. COCO uses source-image cluster bootstrap
+(2,000 draws, seed 42) while keeping instance-weighted means. Model-pair tests use
+within-source-image average scores and Holm correction across levels in each
+model-pair/perturbation family. Per-dataset differences remain descriptive.
+
 ## Findings
 
-1. **SAM ViT-H is the most robust model on every dataset.** It has the smallest drop at 20 % jitter on all four datasets. Its CI does not overlap MedSAM's on any of them.
+1. **SAM ViT-H has the smallest mean Dice drop at 20% jitter on these four cohorts.** This refers to this specific decline metric, not universal superiority across prompt types or absolute Dice. Compare paired results rather than treating CI overlap as a significance test.
 2. **MedSAM has the best exact-box Dice on medical images but the largest drop under jitter.**
    - Exact-box Dice: 0.969 on Kvasir, 0.932 on BUSI, 0.926 on ISIC.
    - Drop at 20 % jitter: 0.118–0.172, about 2–4× the drop of ViT-H.
@@ -39,20 +47,21 @@ The values are the drop in mean Dice from the exact box to 20 % jitter. The 95 %
 4. **Natural images (COCO) are the hardest case for prompt noise.**
    - SAM ViT-B loses 0.181 Dice at 20 % jitter, its largest drop on any dataset.
    - MedSAM's exact-box Dice on COCO (0.795) is below both SAM models.
-   - The medical specialization does not transfer to natural objects.
+   - This COCO subset has lower MedSAM Dice than either SAM variant; this is a descriptive cohort comparison, not proof of a general causal transfer limit.
 5. **The advantage over a supervised U-Net disappears at small prompt errors.** The crossover is the first jitter level where the prompted model is worse than U-Net:
    - Kvasir: SAM ViT-B 10 %; ViT-H and MedSAM 20 %.
    - BUSI: SAM ViT-B is already below U-Net with the exact box; ViT-H and MedSAM 20 %.
    - ISIC: both SAM models are below U-Net even with the exact box; MedSAM 10 %.
    - These levels are descriptive, not significance thresholds.
-6. **Fine-tuning fixes most of MedSAM's sensitivity (RQ5).** Fine-tuning the MedSAM decoder with symmetric box noise (`medsam_ft_sym50`) gives these drops at 20 % jitter (`docs/phase3_role_a.md`):
+6. **Symmetric-noise fine-tuning substantially reduces the measured Dice decline (RQ5).** Fine-tuning the MedSAM decoder with symmetric box noise (`medsam_ft_sym50`) gives these drops at 20 % jitter (`docs/phase3_role_a.md`):
    - Kvasir: 0.016, against 0.137 for the original MedSAM.
    - BUSI: 0.014, against 0.118. On BUSI this costs 0.019 exact-box Dice.
 
 ## Limits
 
 - **COCO**
-  - One instance per sampled image.
+  - 1,000 sampled instances from 872 source images; 111 images contribute more than one instance.
+  - Mean Dice weights instances equally after seed averaging. CIs resample whole source-image clusters; paired Wilcoxon tests operate on source-image mean scores.
   - No baselines, because there is no training split.
 - **Baselines**
   - U-Net is trained once, with one seed, per dataset.
@@ -61,6 +70,7 @@ The values are the drop in mean Dice from the exact box to 20 % jitter. The 95 %
   - Test sets differ in size: 129 to 1000 images.
   - CIs are per dataset, so differences between datasets are descriptive.
 - **Failure-case galleries**
-  - Galleries exist so far for the Kvasir pilot only (SAM ViT-B, MedSAM).
-  - The ViT-H and fine-tuned galleries need the P3_02 Colab run.
+  - A real mask-overlay gallery exists for the Kvasir pilot (SAM B/MedSAM).
+  - Cached category statistics and numerical case galleries now cover six models, including ViT-H and all three tuned decoders, in `p3_kvasir_cached_gallery/`.
+  - These added heatmaps show CSV Dice values, not reconstructed masks. New mask-overlay galleries still require the real images/checkpoints via P3_02.
   - The BUSI failure explanations were reviewed by Jiani He (`docs/role_c_failure_review.md`); the others are not human-verified.

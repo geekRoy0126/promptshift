@@ -22,16 +22,46 @@ def baseline_per_image(df: pd.DataFrame, metric: str = "dice") -> pd.Series:
     return ok.groupby("image_id")[metric].mean()
 
 
-def bootstrap_ci(values, n: int = 2000, seed: int = 42, ci: float = 0.95) -> tuple[float, float]:
-    """Percentile CI of the mean over images."""
+def bootstrap_ci(
+    values, n: int = 2000, seed: int = 42, ci: float = 0.95, clusters=None
+) -> tuple[float, float]:
+    """Percentile CI; optional source-image cluster resampling preserves sample weights.
+
+    With clusters, whole images are sampled with replacement and all their instance
+    scores are retained. Each bootstrap mean is sum(scores) / number of instances.
+    The point estimand remains instance-weighted, not the mean of image means.
+    """
     v = np.asarray(values, dtype=float)
-    v = v[~np.isnan(v)]
+    valid = np.isfinite(v)
+    if clusters is not None:
+        clusters = np.asarray(clusters)
+        if clusters.shape != v.shape or pd.isna(clusters).any():
+            raise ValueError("Clusters must align with scores and have no missing IDs")
+        clusters = clusters[valid]
+    v = v[valid]
     if v.size == 0:
         return math.nan, math.nan
     rng = np.random.default_rng(seed)
-    means = v[rng.integers(0, v.size, size=(n, v.size))].mean(axis=1)
+    if clusters is None or len(set(clusters)) == len(v):
+        means = v[rng.integers(0, v.size, size=(n, v.size))].mean(axis=1)
+    else:
+        codes, labels = pd.factorize(clusters, sort=True)
+        sums = np.bincount(codes, weights=v)
+        counts = np.bincount(codes)
+        draws = rng.integers(0, len(labels), size=(n, len(labels)))
+        means = sums[draws].sum(axis=1) / counts[draws].sum(axis=1)
     a = (1 - ci) / 2
     return float(np.quantile(means, a)), float(np.quantile(means, 1 - a))
+
+
+def source_image_groups(df: pd.DataFrame, ids) -> list[str] | None:
+    """COCO sample IDs encode <12-digit image id>_<annotation id>."""
+    if "dataset" not in df or not df.dataset.eq("coco_val2017").all():
+        return None
+    ids = pd.Index(ids).astype(str)
+    if not ids.str.fullmatch(r"\d{12}_\d+").all():
+        raise ValueError("Unexpected COCO instance ID encoding")
+    return [i.split("_", 1)[0] for i in ids]
 
 
 def curve(df: pd.DataFrame, perturb: str, n=2000, seed=42, ci=0.95) -> pd.DataFrame:
@@ -39,10 +69,19 @@ def curve(df: pd.DataFrame, perturb: str, n=2000, seed=42, ci=0.95) -> pd.DataFr
     t = per_image(df, perturb)
     rows = []
     for level, vals in t.iterrows():
-        lo, hi = bootstrap_ci(vals.to_numpy(), n, seed, ci)
+        groups = source_image_groups(df, vals.index)
+        lo, hi = bootstrap_ci(vals.to_numpy(), n, seed, ci, clusters=groups)
         rows.append({"level": float(level), "mean": float(vals.mean()), "lo": lo, "hi": hi,
                      "n_images": int(vals.notna().sum())})  # fmt: skip
-    return pd.DataFrame(rows, columns=["level", "mean", "lo", "hi", "n_images"])
+        if groups is not None:
+            rows[-1].update(
+                n_instances=int(vals.notna().sum()),
+                n_images=len({g for g, ok in zip(groups, vals.notna(), strict=True) if ok}),
+            )
+    columns = ["level", "mean", "lo", "hi", "n_images"]
+    if "dataset" in df and df.dataset.eq("coco_val2017").all():
+        columns.append("n_instances")
+    return pd.DataFrame(rows, columns=columns)
 
 
 def baseline_summary(df: pd.DataFrame, n=2000, seed=42, ci=0.95) -> dict:
@@ -59,7 +98,7 @@ def delta_dice(df: pd.DataFrame, a: float = 0.0, b: float = 0.2, n=2000, seed=42
         return {"d0": math.nan, "d1": math.nan, "delta": math.nan, "lo": math.nan, "hi": math.nan}
     paired = t.loc[[levels[round(a, 9)], levels[round(b, 9)]]].dropna(axis=1)
     d = paired.iloc[0] - paired.iloc[1]
-    lo, hi = bootstrap_ci(d.to_numpy(), n, seed, ci)
+    lo, hi = bootstrap_ci(d.to_numpy(), n, seed, ci, clusters=source_image_groups(df, d.index))
     return {"d0": float(paired.iloc[0].mean()),
             "d1": float(paired.iloc[1].mean()),
             "delta": float(d.mean()), "lo": lo, "hi": hi}  # fmt: skip
@@ -102,7 +141,9 @@ def holm(pvalues) -> np.ndarray:
     return out
 
 
-def wilcoxon_by_level(a: pd.DataFrame, b: pd.DataFrame | pd.Series) -> pd.DataFrame:
+def wilcoxon_by_level(
+    a: pd.DataFrame, b: pd.DataFrame | pd.Series, clusters: pd.Series | None = None
+) -> pd.DataFrame:
     """Paired Wilcoxon signed-rank per level (a vs b), Holm-corrected across levels.
 
     a: level x image table; b: same shape, or a per-image Series (prompt-free baseline).
@@ -113,12 +154,24 @@ def wilcoxon_by_level(a: pd.DataFrame, b: pd.DataFrame | pd.Series) -> pd.DataFr
         y = b if isinstance(b, pd.Series) else b.loc[level]
         pair = pd.concat([x, y], axis=1, join="inner").dropna()
         d = pair.iloc[:, 0] - pair.iloc[:, 1]
-        if len(pair) < 2 or np.allclose(d, 0):
+        n_samples = len(pair)
+        if clusters is not None:
+            groups = clusters.reindex(pair.index)
+            if groups.isna().any():
+                raise ValueError("Missing source-image cluster")
+            pair = pair.groupby(groups.to_numpy()).mean()
+        test_difference = pair.iloc[:, 0] - pair.iloc[:, 1]
+        if len(pair) < 2 or np.allclose(test_difference, 0):
             p = math.nan if len(pair) < 2 else 1.0
         else:
             p = float(stats.wilcoxon(pair.iloc[:, 0], pair.iloc[:, 1]).pvalue)
         rows.append({"level": float(level), "n": len(pair), "mean_diff": float(d.mean()),
                      "p": p})  # fmt: skip
+        if clusters is not None:
+            rows[-1].update(n_instances=n_samples, p_unit="mean score per source image")
     out = pd.DataFrame(rows, columns=["level", "n", "mean_diff", "p"])
     out["p_holm"] = holm(out["p"].to_numpy())
+    if clusters is not None:
+        out["n_instances"] = [r["n_instances"] for r in rows]
+        out["p_unit"] = [r["p_unit"] for r in rows]
     return out

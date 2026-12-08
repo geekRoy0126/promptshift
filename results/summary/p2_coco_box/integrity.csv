@@ -1,4 +1,4 @@
-model,rows,images,expected_images,complete,invalid_rows,valid_rows
-sam_vit_b,24000,1000,1000,True,0,24000
-sam_vit_h,24000,1000,1000,True,0,24000
-medsam,24000,1000,1000,True,0,24000
+model,rows,images,expected_images,complete,invalid_rows,valid_rows,samples,expected_samples
+sam_vit_b,24000,872,872,True,0,24000,1000,1000
+sam_vit_h,24000,872,872,True,0,24000,1000,1000
+medsam,24000,872,872,True,0,24000,1000,1000

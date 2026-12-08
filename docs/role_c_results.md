@@ -1,5 +1,7 @@
 # Role C: completed BUSI box experiment
 
+**Current status, December 8, 2026:** The six descriptions are confirmed by Jiani He on December 7 in the current `review.csv`. BUSI U-Net/classical baselines and click experiments are complete. References below to blank review fields or absent baselines describe the original box-only export.
+
 Run on Google Colab Tesla T4 on November 9, 2026 (Los Angeles).
 The three-model full run took **1044.04 seconds (17 min 24 sec)**, excluding setup,
 the three-image smoke test and case rendering. Source commit:
@@ -15,7 +17,7 @@ Environment and counts: `results/raw/c_busi_box/run_metadata.json`.
   invalid rows or processing errors. SAM ViT-B produced one empty prediction,
   retained in the metrics rather than discarded.
 - Seeds are averaged within images before statistical analysis.
-- Six ranked failure-case figures and a review CSV are included; the original human review fields remain blank. Preliminary AI-assisted observations are in `review_ai.csv` (team confirmation pending).
+- Six ranked failure-case figures and a review CSV are included; the current review CSV records Jiani He's December 7 confirmation. Preliminary observations are preserved in `review_ai.csv`.
 
 ## Mean Dice versus box jitter
 
@@ -58,4 +60,4 @@ BUSI is marked **seen by MedSAM** in `docs/leakage.md`; this is not an unseen-do
 result. The split is image-level, not patient-level. Ground-truth masks construct
 the reference prompts. The original November 9 run did not include baselines or clicks. These were
 completed on November 20: see [Phase 2 results](role_c_phase2_results.md).
-Human confirmation of the preliminary failure observations remains pending.
+Jiani He confirmed the six written observations on December 7; see the current review CSV.

@@ -1,6 +1,6 @@
 # Role C final evidence and remaining dependencies
 
-Snapshot: December 4, 2026. This page organizes completed work for final submission.
+Updated December 8, 2026 (earlier checks are dated below). This page organizes completed work for final submission.
 It does not reclassify old experiments as newly run Phase 3 results.
 
 ## Responsibilities and attribution
@@ -15,7 +15,7 @@ checks, paired statistical summaries, plots, BUSI baseline execution, and real d
 validation. The original work is merged in PRs #3 and #4. This finalization adds a
 repeatable evidence audit, detailed review handoff, final documentation, interface
 checks and genuine PNG demo exports. It does not claim authorship of Role A's
-fine-tuning implementation or a human's confirmation of failure explanations.
+fine-tuning implementation. Jiani He subsequently confirmed the six written failure descriptions on December 7.
 
 ## Completed evidence
 
@@ -65,30 +65,31 @@ needed and record the source revision. See `docs/demo_reproduction.md` for the d
 
 ## Finalization checks
 
-Local CPU suite: **193 passed, 6 skipped, 3 slow tests deselected**. Skips are
+December 4 CPU suite: **193 passed, 6 skipped, 3 slow tests deselected**. Skips are
 optional dependencies, including the U-Net implementation test module; this run
 is not a fresh U-Net training or real-weight inference check. Five additional
 mock HTTP input scenarios passed. Changed Python files pass Ruff and the diff
 passes whitespace checks. Package versions and scope are recorded in
 `results/validation/phase3_demo/local_checks.json`.
 
-## Phase 3 handoff for new fine-tuning results
+## Phase 3 integration status
 
-Role A's PR #5 was open at this snapshot. Its documentation states full GPU results
-are pending. The failure gallery has results, but decoder fine-tuning currently
-has code and a small CPU smoke test rather than a completed performance comparison.
+The previously missing outputs are now in main: COCO and ISIC original-model box
+runs, Kvasir ViT-H and U-Net, and all three decoder variants on Kvasir and BUSI.
+The cross-dataset table uses the latest canonical summaries, not the early Kvasir
+pilot subset. `scripts/audit_final_submission.py` checks the committed grids and
+summary means across these runs without rerunning training or inference.
 
-Once the owner supplies the archive:
+COCO is now analyzed as 1,000 instances nested in 872 source images. Its bootstrap
+resamples source-image clusters and its paired tests use source-image mean scores.
+The arithmetic point means are unchanged. Medical image inference statistics are
+unchanged. New cached-feature numerical galleries expand category analysis to
+ViT-H and the tuned decoders; they are not new predicted-mask overlays.
 
-1. Record archive hash, source revision, configuration, runtime and checkpoint hashes.
-2. Confirm 700/100/200 Kvasir train/validation/test split use and validation-only checkpoint selection.
-3. Match test IDs, object handling, prompt coordinates, levels and seeds to the reference run. Reject incomplete grids, duplicates, mixed smoke rows or failed records.
-4. Compare all three tuned variants with unchanged MedSAM using the same image cohort. Include exact-box Dice, jitter curves, paired 0-to-20% decline CIs and paired model comparisons.
-5. Compare widened-noise variants with the outward-20 control to separate extra Kvasir training from the noise intervention. Check both absolute Dice and decline from the variant's own baseline.
-6. Run the new branch's config-driven analysis after integration. Retain raw exports and distinguish any BUSI transfer test from unseen-dataset generalization.
-7. Update final figures and conclusions only after these checks. Record unavailable variants explicitly.
-
-This handoff is ready; it is not evidence that the unprovided runs were executed.
+Full model training/inference is credited to the respective dataset/model owners.
+This final integration reuses the supplied outputs. See `final_submission.md` for
+remaining access and submission tasks, and `data_and_checkpoint_access.md` for
+public dataset sources versus unpublished team checkpoint download links.
 
 ## Final submission checklist
 
@@ -98,9 +99,10 @@ This handoff is ready; it is not evidence that the unprovided runs were executed
 - [x] Demo startup, limitations and historical real-weight evidence documented.
 - [x] Exported demo images corrected to actual PNG without changing RGB pixels.
 - [x] Jiani He confirmed the six case descriptions in chat on December 7; reviewer name and date are recorded in the table.
-- [ ] Role A supplies full fine-tuning results for validation and integration.
-- [ ] Dataset owners supply missing COCO/ISIC, Kvasir ViT-H and non-BUSI baselines, or obtain agreement on reduced scope.
-- [ ] Team confirms instructor dataset access and records the final source revision.
+- [x] Full fine-tuning results are committed with Kvasir and BUSI summaries.
+- [x] COCO/ISIC and Kvasir ViT-H/U-Net outputs are integrated; COCO baselines are outside this test-only evaluation.
+- [x] BUSI best U-Net download link shared read-only; size and SHA-256 match the historical export manifest.
+- [ ] Team confirms instructor access to public data sources or supplies any required mirror, provides remaining Kvasir/ISIC U-Net and tuned-decoder download links, and records the final source revision.
 - [ ] Team finalizes its objectives-versus-results discussion and each member's contribution record.
 
 The assignment requires a functional implementation, comprehensive documentation,

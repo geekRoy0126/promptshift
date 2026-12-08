@@ -1,0 +1,244 @@
+{
+  "base_revision": "537c4066691a589312a1dba8878f7d17fd1caf3c",
+  "date": "2026-12-08",
+  "scope": "Committed result grid and independent summary-mean audit; no new GPU run",
+  "runs": [
+    {
+      "experiment": "p1_kvasir_pilot",
+      "model": "sam_vit_b",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p1_kvasir_pilot",
+      "model": "sam_vit_h",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p1_kvasir_pilot",
+      "model": "medsam",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p1_kvasir_pilot",
+      "model": "unet",
+      "rows": 200,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p1_kvasir_pilot",
+      "model": "classical",
+      "rows": 200,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "sam_vit_b",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "sam_vit_h",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "medsam",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "unet",
+      "rows": 129,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_box",
+      "model": "classical",
+      "rows": 129,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "p2_isic_box",
+      "model": "sam_vit_b",
+      "rows": 12456,
+      "samples": 519,
+      "complete": true
+    },
+    {
+      "experiment": "p2_isic_box",
+      "model": "sam_vit_h",
+      "rows": 12456,
+      "samples": 519,
+      "complete": true
+    },
+    {
+      "experiment": "p2_isic_box",
+      "model": "medsam",
+      "rows": 12456,
+      "samples": 519,
+      "complete": true
+    },
+    {
+      "experiment": "p2_isic_box",
+      "model": "unet",
+      "rows": 519,
+      "samples": 519,
+      "complete": true
+    },
+    {
+      "experiment": "p2_isic_box",
+      "model": "classical",
+      "rows": 519,
+      "samples": 519,
+      "complete": true
+    },
+    {
+      "experiment": "p2_coco_box",
+      "model": "sam_vit_b",
+      "rows": 24000,
+      "samples": 1000,
+      "complete": true
+    },
+    {
+      "experiment": "p2_coco_box",
+      "model": "sam_vit_h",
+      "rows": 24000,
+      "samples": 1000,
+      "complete": true
+    },
+    {
+      "experiment": "p2_coco_box",
+      "model": "medsam",
+      "rows": 24000,
+      "samples": 1000,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_clicks",
+      "model": "sam_vit_b",
+      "rows": 4257,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "c_busi_clicks",
+      "model": "sam_vit_h",
+      "rows": 4257,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "p3_kvasir_ft",
+      "model": "medsam",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p3_kvasir_ft",
+      "model": "medsam_ft_out20",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p3_kvasir_ft",
+      "model": "medsam_ft_out50",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p3_kvasir_ft",
+      "model": "medsam_ft_sym50",
+      "rows": 4800,
+      "samples": 200,
+      "complete": true
+    },
+    {
+      "experiment": "p3_busi_ft",
+      "model": "medsam",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "p3_busi_ft",
+      "model": "medsam_ft_out20",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "p3_busi_ft",
+      "model": "medsam_ft_out50",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    },
+    {
+      "experiment": "p3_busi_ft",
+      "model": "medsam_ft_sym50",
+      "rows": 3096,
+      "samples": 129,
+      "complete": true
+    }
+  ],
+  "total_evaluation_rows": 174850,
+  "count_note": "Includes repeated reference runs in fine-tuning folders; not unique images",
+  "maximum_checked_mean_difference": 4.831690603168681e-13,
+  "raw_sha256": {
+    "results/raw/p1_kvasir_pilot/sam_vit_b.csv": "bfd8d7eaefbcbd18908af2183dc02e277b85317b4e9abb8bcd4e39bc5242f0fe",
+    "results/raw/p1_kvasir_pilot/sam_vit_h.csv": "77170f23a4f872bd136e1e21c0e48ff7951546603a69b5e45df5ba8871079d70",
+    "results/raw/p1_kvasir_pilot/medsam.csv": "2b0c26e33f2125e537e752ba07155b6edf4e5a158508340650d0941462b10af5",
+    "results/raw/p1_kvasir_pilot/unet.csv": "b019fd39decd9fedcba3198dab8c19231a74389f538cb15fb021c2f338e4956d",
+    "results/raw/p1_kvasir_pilot/classical.csv": "6970cf128b771f5dff92bad79dccbb55e112b6f0ff5b20990ad218f8a053af1c",
+    "results/raw/c_busi_box/sam_vit_b.csv": "8aac1141dd0e816ae596d6d862061e8f2d15683acf50d74172c234bdb9e2f68c",
+    "results/raw/c_busi_box/sam_vit_h.csv": "bd99d98db563ce629d0f5e6679f77a48e41fa82a3ff3ceae694166cf611d1fe3",
+    "results/raw/c_busi_box/medsam.csv": "cf22d97614115e73ef98156fd848ea27083ec304fbfe27c233b1b86b0e2a578a",
+    "results/raw/c_busi_box/unet.csv": "fdf75531869d0670ceacf2d47d67c49e940928d7949ade439d077bbd0abc1afa",
+    "results/raw/c_busi_box/classical.csv": "b25b9f2b5e88b1054e23742826590f49149b3a8923dc378a06d38997988aca13",
+    "results/raw/p2_isic_box/sam_vit_b.csv": "2787fd913a5d590a884178650c808ca64d077d9d5596f02f39035fe51db9553c",
+    "results/raw/p2_isic_box/sam_vit_h.csv": "e34ead8d8fd4876abdc4c4e6df617641d7b6be42beac26ca2bcf8f1920ccb520",
+    "results/raw/p2_isic_box/medsam.csv": "793534c843ebad69f6df719f01be457ac6cf59a488eb4f5ebcb3190451f913b2",
+    "results/raw/p2_isic_box/unet.csv": "16091d06532e82cd0b48140c13d33d1ef5fa4fe4289260790b7e507d506367d2",
+    "results/raw/p2_isic_box/classical.csv": "cb4a6baaebfde8a92bc4c10043e62cfed4473d15dcfaf31ee2b120621302f077",
+    "results/raw/p2_coco_box/sam_vit_b.csv": "a825f51fb0becff30ee535e5fd19800f721865911c4e334bd54ac82c06be74f3",
+    "results/raw/p2_coco_box/sam_vit_h.csv": "b7781102c91d6df72484ef0774cf59d85f62f5d8b96d5d4a71c4c850e0f5d83f",
+    "results/raw/p2_coco_box/medsam.csv": "aba7a584e0800b1e4d0108ef79303110207855b7a601f8282a0d96731a569d50",
+    "results/raw/c_busi_clicks/sam_vit_b.csv": "482fc808ed659177e8973b7591ef84c158adb7ef5dcb42ff70d1c1f24c9e50ee",
+    "results/raw/c_busi_clicks/sam_vit_h.csv": "343f0e6001fec32ad73aab9f3e0a927414a6d9f598a3423503f36c247af98dac",
+    "results/raw/p3_kvasir_ft/medsam.csv": "fd5ba056f9adf47f792831fd1a0dddfa4f5412a2d16dcc239974bffa17d7cb86",
+    "results/raw/p3_kvasir_ft/medsam_ft_out20.csv": "31324081c3159e09a3eb073e052fd639d7f9e61906337da39749d74a70a852f8",
+    "results/raw/p3_kvasir_ft/medsam_ft_out50.csv": "c60f9a46b89f890e625cf9769c20170cd619a0e004026314d7362f2296f168d4",
+    "results/raw/p3_kvasir_ft/medsam_ft_sym50.csv": "183e54b512cc1d5801c69a171d4fc06eeacb4487cc1727781bbc3ebea535871f",
+    "results/raw/p3_busi_ft/medsam.csv": "6d3695f8a34244796845077774c992b811e25ef5afadf4e76fbd2a1d5ad81451",
+    "results/raw/p3_busi_ft/medsam_ft_out20.csv": "064b31b0d502dd30f4c9e8ea526028073cdabe9751b1a5dc6b7788aff3e6768e",
+    "results/raw/p3_busi_ft/medsam_ft_out50.csv": "407115b3492bf9cb1003bf936c97eb3f388c785536595b8b43194651ccc8b48a",
+    "results/raw/p3_busi_ft/medsam_ft_sym50.csv": "a6dbee5d0f9e1cd11831e3a3448a69b99ff823c1b686c331e6740e294978d838"
+  },
+  "human_description_confirmations": 6,
+  "coco_instances": 1000,
+  "coco_source_images": 872,
+  "pending": [
+    "Remaining Kvasir/ISIC U-Net and tuned-decoder download links (BUSI U-Net shared)",
+    "Final report/presentation integration",
+    "New mask-overlay gallery requires image/weight access; numerical expansion exists"
+  ]
+}
