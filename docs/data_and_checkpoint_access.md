@@ -38,9 +38,9 @@ box/point inference. They do not reproduce a dataset-trained U-Net or tuned deco
 | Team artifact | Expected location under storage root | Available in Git | Download handoff |
 |---|---|---|---|
 | BUSI best U-Net | `checkpoints/c_busi_box/unet_best.pt` | Training history, metadata, test CSV and historical export hash | [Download best checkpoint](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) (anyone with link, viewer) |
-| Kvasir best U-Net | `checkpoints/p1_kvasir_pilot/unet_best.pt` | Training history, metadata, test CSV | Owner must supply a live file link or retrain with P1_04 |
-| ISIC best U-Net | Check source notebook's checkpoint path | Training history, provenance, metadata and test CSV | Owner must supply the original best checkpoint and path |
-| Three tuned MedSAM decoders | `weights/finetuned/medsam_ft_out20.pt`, `medsam_ft_out50.pt`, `medsam_ft_sym50.pt` | Histories, selection metadata, test CSVs | Owner must supply the three best-decoder state dictionaries or retrain with P3_01 |
+| Kvasir best U-Net | `checkpoints/p1_kvasir_pilot/unet_best.pt` | Training history, metadata, test CSV | [Download best checkpoint](https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view) |
+| ISIC best U-Net | `checkpoints/p2_isic_box/unet_best.pt` | Training history, provenance, metadata and test CSV | [Download best checkpoint](https://drive.google.com/file/d/113h4t2UtMFIkYbr5-WSa9G8bgs7wP63F/view) |
+| Three tuned MedSAM decoders | `weights/finetuned/medsam_ft_out20.pt`, `medsam_ft_out50.pt`, `medsam_ft_sym50.pt` | Histories, selection metadata, test CSVs | [out20](https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view), [out50](https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view), [sym50](https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view) |
 
 The BUSI best checkpoint was located and its file-level link access verified on
 2026-12-08. Only this file is shared; the parent Drive folder remains private.
@@ -60,8 +60,8 @@ gdown --fuzzy 'https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI
 ```
 
 Replace `/path/to/storage` with the notebook's configured storage root. A Drive
-preview error is expected for PyTorch checkpoints; use **Download**. The remaining
-Kvasir/ISIC U-Net and tuned-decoder links have not been supplied in this snapshot.
+preview error is expected for PyTorch checkpoints; use **Download**. The other
+checkpoints download the same way; their links are in the table above.
 
 When providing files, record their SHA-256, checkpoint-selection criterion, source
 revision and expected path. Share only the required project files, not unrelated

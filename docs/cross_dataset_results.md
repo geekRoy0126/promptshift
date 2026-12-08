@@ -72,5 +72,5 @@ model-pair/perturbation family. Per-dataset differences remain descriptive.
 - **Failure-case galleries**
   - A real mask-overlay gallery exists for the Kvasir pilot (SAM B/MedSAM).
   - Cached category statistics and numerical case galleries now cover six models, including ViT-H and all three tuned decoders, in `p3_kvasir_cached_gallery/`.
-  - These added heatmaps show CSV Dice values, not reconstructed masks. New mask-overlay galleries still require the real images/checkpoints via P3_02.
+  - These added heatmaps show CSV Dice values, not reconstructed masks. Mask-overlay galleries for ViT-H and the tuned decoders were dropped from scope.
   - The BUSI failure explanations were reviewed by Jiani He (`docs/role_c_failure_review.md`); the others are not human-verified.

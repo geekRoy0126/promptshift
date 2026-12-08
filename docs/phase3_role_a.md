@@ -109,8 +109,8 @@ An image is in a category when its value is in the lowest third of the test spli
 can overlap; 85 of 200 images are in none. The figure shows the two worst images per category
 (lowest Dice at 20 % jitter, averaged over models) at jitter 0, 20 and 50 %, prompt seed 0.
 
-**Kvasir test, SAM ViT-B and MedSAM** (ViT-H and the fine-tuned models now have CSVs too and can
-be added with `--models`). Mean Dice, seeds
+**Kvasir test, SAM ViT-B and MedSAM.** Scope is final: galleries for SAM ViT-H and the
+fine-tuned models were dropped (the code supports them via `--models`). Mean Dice, seeds
 averaged per image; the "rest" group is the other 133 images:
 
 | model | jitter | small object | low contrast | blurry boundary | rest of split (small-object comparison) |
