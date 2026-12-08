@@ -60,6 +60,12 @@ See [Role C final evidence and open items](docs/role_c_final.md),
 [reviewable failure cases](docs/role_c_failure_review.md), and
 [demo startup and validation](docs/demo_reproduction.md).
 
+**All four datasets (Kvasir, BUSI, ISIC 2018, COCO), three models:** see
+[cross-dataset results](docs/cross_dataset_results.md) and the table
+`reports/tables/cross_dataset.md` (`python scripts/make_cross_dataset_table.py`).
+SAM ViT-H is the most robust to box jitter on every dataset; MedSAM has the best
+exact-box Dice on medical images but the largest drop at 20 % jitter.
+
 Recheck committed BUSI results without GPU inference (requires the analysis dependencies):
 
 ```bash
