@@ -4,7 +4,8 @@ Layout after scripts/download_data.py --dataset coco_val2017:
     <data>/coco_val2017/annotations/instances_val2017.json
     <data>/coco_val2017/val2017/<file_name>.jpg       (skipped locally with --skip-images)
 
-Each kept instance is an independent sample: image_id = "<coco image id:012d>_<ann id>".
+Each kept instance is an evaluation sample; instances can share a source image.
+Sample image_id = "<coco image id:012d>_<ann id>".
 Kept: iscrowd == 0 and ann["area"] >= min_area_frac * W * H; then `n_instances` are
 sampled with a fixed seed. The instance mask is one object (not split into connected
 components): a box prompt for an occluded, fragmented instance is still one box.

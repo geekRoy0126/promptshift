@@ -25,6 +25,7 @@ from promptshift.analysis.stats import (
     curve,
     delta_dice,
     per_image,
+    source_image_groups,
     wilcoxon_by_level,
 )
 from promptshift.config import load_config
@@ -95,6 +96,14 @@ def analyze(cfg, paths, out):
     expected_ids = set(
         json.loads((paths.splits / f"{cfg['dataset']}.json").read_text())[cfg["split"]]
     )
+    coco_groups = (
+        pd.Series(
+            source_image_groups(next(iter(raw.values())), sorted(expected_ids)),
+            index=sorted(expected_ids),
+        )
+        if cfg["dataset"] == "coco_val2017"
+        else None
+    )
     if cfg.get("max_images") is not None:
         raise ValueError("Analysis needs a full split config; smoke outputs are not final results")
     grid = {(p, round(lv, 9), sd) for p, lv, sd in build_grid(cfg)}
@@ -125,11 +134,19 @@ def analyze(cfg, paths, out):
                 valid_rows=int(df.flag.eq("ok").sum()),
             )
         )
+        if coco_groups is not None:
+            integrity[-1].update(
+                samples=df.image_id.nunique(),
+                expected_samples=len(expected_ids),
+                images=coco_groups.reindex(df.image_id.unique()).nunique(),
+                expected_images=coco_groups.nunique(),
+            )
         for (perturb, level), group in df[df.flag.eq("ok")].groupby(["perturb", "level"]):
             for metric in ("dice", "iou", "nsd", "hd95"):
                 v = group.groupby("image_id")[metric].mean()
                 v = v[np.isfinite(v)]
-                lo, hi = bootstrap_ci(v, **boot)
+                groups = source_image_groups(df, v.index)
+                lo, hi = bootstrap_ci(v, **boot, clusters=groups)
                 summaries.append(
                     dict(
                         model=m,
@@ -142,6 +159,8 @@ def analyze(cfg, paths, out):
                         n_images=len(v),
                     )
                 )
+                if groups is not None:
+                    summaries[-1].update(n_images=len(set(groups)), n_instances=len(v))
         if m not in ("unet", "classical"):
             drops.append(dict(model=m, **delta_dice(df, **boot)))
             for p in cfg["perturbations"]:
@@ -166,17 +185,21 @@ def analyze(cfg, paths, out):
             percent_x=p != "box_scale",
             ref_x=1.0 if p == "box_scale" else None,
         )
+        if coco_groups is not None:
+            fig.axes[0].set_ylabel("Dice (instance mean)\n95% source-image cluster CI")
         plots.save(fig, out / p)
         tables = {m: per_image(df, p) for m, df in prompted.items() if m in curves}
         for left, right in itertools.combinations(tables, 2):
             # Missing levels are excluded explicitly; image matching is done by ID.
             common = tables[left].index.intersection(tables[right].index)
-            w = wilcoxon_by_level(tables[left].loc[common], tables[right].loc[common])
+            w = wilcoxon_by_level(
+                tables[left].loc[common], tables[right].loc[common], clusters=coco_groups
+            )
             tests.extend(w.assign(left=left, right=right, perturb=p).to_dict("records"))
         for m, table in tables.items():
             for b in bases:
                 series = baseline_per_image(raw[b])
-                w = wilcoxon_by_level(table, series)
+                w = wilcoxon_by_level(table, series, clusters=coco_groups)
                 tests.extend(w.assign(left=m, right=b, perturb=p).to_dict("records"))
                 if p == "box_jitter":
                     # Crossover uses the same complete paired cohort at every level.
@@ -197,6 +220,9 @@ def analyze(cfg, paths, out):
             "crossover": ["model", "baseline", "n_images", "first_level", "interp", "label"],
             "metrics": ["model", "perturb", "level", "metric", "mean", "lo", "hi", "n_images"],
         }
+        if coco_groups is not None:
+            columns["metrics"].append("n_instances")
+            columns["paired_tests"].extend(["n_instances", "p_unit"])
         pd.DataFrame(rows, columns=columns.get(filename)).to_csv(
             out / f"{filename}.csv", index=False
         )
@@ -219,6 +245,18 @@ def analyze(cfg, paths, out):
             "Failure rankings show drops; explanations require review.",
         ],
     )
+    if coco_groups is not None:
+        status["notes"][0] = (
+            "COCO seeds averaged within instances; uncertainty clusters by source image."
+        )
+        status.update(
+            n_instances=len(expected_ids),
+            n_source_images=int(coco_groups.nunique()),
+            bootstrap_unit="source image cluster; retain all sampled instances",
+            point_estimand="mean over instances, after averaging seeds per instance",
+            paired_test_unit="source-image mean scores; paired Wilcoxon, Holm by level",
+            baseline_scope="not run: this evaluation uses a test-only COCO subset",
+        )
     (out / "analysis_status.json").write_text(json.dumps(status, indent=2))
     return status
 

@@ -1,0 +1,24 @@
+{
+  "method": "Reuses cached GT/image features; no new inference, images or predicted masks",
+  "categories": "Original lowest-third categories, unchanged; categories may overlap",
+  "selection": "Two lowest mean Dice cases per category at 20% jitter, averaged across all six models; duplicate images excluded",
+  "n_images": 200,
+  "models": [
+    "sam_vit_b",
+    "sam_vit_h",
+    "medsam",
+    "medsam_ft_out20",
+    "medsam_ft_out50",
+    "medsam_ft_sym50"
+  ],
+  "raw_sha256": {
+    "results/summary/p1_kvasir_pilot/gallery/features.csv": "2d78c3907ccbf396cbc1a84600dad76af81c1bd72e43139143caeeb02bacbff3",
+    "results/raw/p1_kvasir_pilot/sam_vit_b.csv": "bfd8d7eaefbcbd18908af2183dc02e277b85317b4e9abb8bcd4e39bc5242f0fe",
+    "results/raw/p1_kvasir_pilot/sam_vit_h.csv": "77170f23a4f872bd136e1e21c0e48ff7951546603a69b5e45df5ba8871079d70",
+    "results/raw/p1_kvasir_pilot/medsam.csv": "2b0c26e33f2125e537e752ba07155b6edf4e5a158508340650d0941462b10af5",
+    "results/raw/p3_kvasir_ft/medsam_ft_out20.csv": "31324081c3159e09a3eb073e052fd639d7f9e61906337da39749d74a70a852f8",
+    "results/raw/p3_kvasir_ft/medsam_ft_out50.csv": "c60f9a46b89f890e625cf9769c20170cd619a0e004026314d7362f2296f168d4",
+    "results/raw/p3_kvasir_ft/medsam_ft_sym50.csv": "183e54b512cc1d5801c69a171d4fc06eeacb4487cc1727781bbc3ebea535871f"
+  },
+  "overlay_gallery_status": "Separate P3_02 real-weight run required for new mask overlays"
+}

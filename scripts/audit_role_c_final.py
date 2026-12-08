@@ -197,7 +197,7 @@ def main():
         assisted_failure_reviews_recorded=int(
             reviews.get("review_status", pd.Series("", index=reviews.index)).eq("ai_assisted").sum()
         ),
-        phase3_finetuning_results="pending; not included in scores",
+        phase3_finetuning_results="available in p3_kvasir_ft and p3_busi_ft; audited separately",
         raw_sha256=sources,
     )
     (out / "audit.json").write_text(json.dumps(report, indent=2) + "\n")

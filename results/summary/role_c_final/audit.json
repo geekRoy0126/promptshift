@@ -65,7 +65,7 @@
   },
   "failure_records_checked": 6,
   "human_failure_reviews_completed": 6,
-  "phase3_finetuning_results": "pending; not included in scores",
+  "phase3_finetuning_results": "available in p3_kvasir_ft and p3_busi_ft; audited separately",
   "raw_sha256": {
     "results/raw/c_busi_box/sam_vit_b.csv": "8aac1141dd0e816ae596d6d862061e8f2d15683acf50d74172c234bdb9e2f68c",
     "results/raw/c_busi_box/sam_vit_h.csv": "bd99d98db563ce629d0f5e6679f77a48e41fa82a3ff3ceae694166cf611d1fe3",

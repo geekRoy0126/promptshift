@@ -8,10 +8,16 @@
   ],
   "complete": true,
   "notes": [
-    "Seeds averaged within images before inference statistics.",
+    "COCO seeds averaged within instances; uncertainty clusters by source image.",
     "Holm correction is across levels within each model pair/perturbation.",
     "HD95 omits non-finite values; sample counts are exported.",
     "Crossover interpolation is descriptive, not a significance threshold.",
     "Failure rankings show drops; explanations require review."
-  ]
+  ],
+  "n_instances": 1000,
+  "n_source_images": 872,
+  "bootstrap_unit": "source image cluster; retain all sampled instances",
+  "point_estimand": "mean over instances, after averaging seeds per instance",
+  "paired_test_unit": "source-image mean scores; paired Wilcoxon, Holm by level",
+  "baseline_scope": "not run: this evaluation uses a test-only COCO subset"
 }

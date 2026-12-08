@@ -1,5 +1,7 @@
 # Phase 2: Role C analysis and remaining work
 
+**Current status, December 8, 2026:** All four original-model box datasets, Kvasir ViT-H, medical baselines and decoder fine-tuning results are now committed. The archive-specific discussion below describes the earlier two-model import. See `cross_dataset_results.md` and `final_submission.md` for current coverage.
+
 ## Teammate experiment integration
 
 The teammate supplied `P100 Result/p1_03_p1_kvasir_pilot_b670576.zip`, an aggregate
@@ -60,14 +62,16 @@ counts do not estimate comparative failure frequency. Precision/recall were
 recovered from Dice and recorded prediction/target areas, without discarding low
 scores. Team review should confirm categories before report submission.
 
-## Remaining dependencies
+## Current integration status
 
-- BUSI clicks, U-Net/classical baselines and real demo validation are now complete;
-  see [the full BUSI results](role_c_phase2_results.md).
-- Kvasir ViT-H and the other owners' non-BUSI U-Net outputs remain to be supplied.
-- COCO/natural-image and ISIC experiments are not supplied by this Kvasir archive.
-  Full project coverage requires the corresponding owners' outputs.
-- Final human failure review and final presentation/report integration remain.
+- BUSI clicks, U-Net/classical baselines and real demo validation are complete.
+- Kvasir ViT-H and U-Net, ISIC original models/baselines, COCO original models,
+  and all decoder fine-tuning evaluations have since been supplied and integrated.
+- Jiani He confirmed the six BUSI descriptions on December 7; the signed records
+  are in the current failure review CSV.
+- Final statistics use the current cross-dataset table, including COCO source-image
+  clustering. The early two-model Kvasir archive discussed above remains unchanged.
+- Remaining access and final submission items are tracked in `final_submission.md`.
 
 ```bash
 python scripts/analyze_results.py --config configs/p2_kvasir_box_completed.yaml

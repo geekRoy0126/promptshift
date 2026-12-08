@@ -1,5 +1,7 @@
 # Role C: completed Phase 2 BUSI experiments
 
+**Current status, December 8, 2026:** BUSI experiments remain unchanged. The six failure descriptions are confirmed by Jiani He in `failure_cases/review.csv`. COCO, ISIC, Kvasir ViT-H/U-Net and decoder fine-tuning outputs have since been integrated. The remaining-team-work paragraphs below are historical Phase 2 context, not current blockers.
+
 Completed on Google Colab Tesla T4 on November 20, 2026. This work reuses the
 team's data loaders, fixed splits, SAM wrappers, point-offset simulator, metrics
 and baseline implementations. Role C adds the click/correction runner, trace and
@@ -124,12 +126,12 @@ actual SAM ViT-B/MedSAM weights. Both models received the same box. It displayed
 predictions without claiming Dice scores, since no ground truth was supplied to
 the demo. Outputs and timings are in `results/validation/real_demo/`.
 
-Six selected box-failure panels have preliminary AI-assisted observations in
-`results/summary/c_busi_box/failure_cases/review_ai.csv`; human confirmation is
-still pending. They are extreme examples, not failure-rate estimates. Other
-owners' COCO/ISIC experiments, Kvasir ViT-H and missing non-BUSI U-Net outputs are
-not supplied by the imported Kvasir archive. Two medical datasets alone cannot
-establish a natural-versus-medical domain conclusion.
+Six selected box-failure panels have descriptions confirmed by Jiani He on
+December 7 in `results/summary/c_busi_box/failure_cases/review.csv`. Preliminary
+observations remain in the historical `review_ai.csv`. These are extreme examples,
+not failure-rate estimates. COCO/ISIC, Kvasir ViT-H/U-Net and decoder fine-tuning
+results have since been integrated; see `cross_dataset_results.md` and
+`final_submission.md`. Cross-cohort comparisons remain descriptive.
 
 ## Reproduction
 

@@ -1,0 +1,38 @@
+{
+  "base_revision": "537c4066691a589312a1dba8878f7d17fd1caf3c",
+  "date": "2026-12-08",
+  "scope": "CPU-only statistics and documentation finalization; no original prediction CSV changed",
+  "python": "3.12.2",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.3",
+    "pytest": "7.4.4",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "gradio": "5.50.0"
+  },
+  "tests": {
+    "passed": 237,
+    "skipped": 4,
+    "deselected": 3,
+    "skip_reason": "Optional MONAI metrics checks; real-weight slow tests deselected"
+  },
+  "lint": {
+    "modified_python_files": "pass",
+    "whole_repository_existing_findings": 211,
+    "existing_paths": [
+      "notebooks/P3_01_isic_box.ipynb",
+      "notebooks/P3_02_isic_unet.ipynb",
+      "notebooks/P3_03_isic_analysis.ipynb",
+      "scripts/analyze_kvasir_phase3.py"
+    ]
+  },
+  "new_plots_visually_checked": [
+    "p2_coco_box/box_jitter.png",
+    "p2_coco_box/box_scale.png",
+    "p3_kvasir_cached_gallery/original_models.png",
+    "p3_kvasir_cached_gallery/decoder_variants.png"
+  ]
+}
