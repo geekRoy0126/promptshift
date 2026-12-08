@@ -1,0 +1,37 @@
+{
+  "stage": "analysis",
+  "snapshot_sha256": "4910a5b75acb33b84d0c2a77bdc7b2dd3f271e813f0ea963c791e31b87242f50",
+  "experiment": "p2_isic_box",
+  "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "metrics_adapter": "exact 4-connected OpenCV erosion + cKDTree Euclidean surface distances, full resolution",
+  "utc": "2026-12-08T13:32:57.840856+00:00",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "opencv-python-headless": "5.1.0.95",
+    "segmentation-models-pytorch": "0.6.0",
+    "segment-anything": "1.0"
+  },
+  "files": {
+    "results/raw/p2_isic_box/classical.csv": "cb4a6baaebfde8a92bc4c10043e62cfed4473d15dcfaf31ee2b120621302f077",
+    "results/raw/p2_isic_box/classical_params.json": "514d817059cbb13a784d148fd14a311c0b5226b0b69bfd79b785403367fcb352",
+    "results/summary/p2_isic_box/analysis_status.json": "8c6abd13c7fa1aaf8c2de7c46db76c6a4e5968cfe3fd36c6de403ddfea6310f4",
+    "results/summary/p2_isic_box/box_jitter.pdf": "d4ecf9b018e62ea9be14f798d5fcf519d1a29e45949d0e3c5e40d5d54dc84d87",
+    "results/summary/p2_isic_box/box_jitter.png": "7d1400eb2803418b75f4b4ff879e8d0229c1c6daa89d4f73e3c856b9c26e5018",
+    "results/summary/p2_isic_box/box_scale.pdf": "b4e34821918c26c4137ad6530143bb2213e936b637451020d73ada90c994a5ae",
+    "results/summary/p2_isic_box/box_scale.png": "b3411f7d027350794a2577069d554da9102a779a38839d58a41b0c98592414f8",
+    "results/summary/p2_isic_box/classical_grid_isic2018.csv": "bcf4ae32ccc2f4890fea27cc17f041b7d8813474a4d767ec2cbe7fad4618838c",
+    "results/summary/p2_isic_box/crossover.csv": "c56872615a5d79b92051e08f5459d7f071f8a1d9efd69868165fd160793af234",
+    "results/summary/p2_isic_box/dice_drop.csv": "674fa5ac6ef9730cd2d30d3417721f7680cf99148ce2d8516a806ee0f29ca482",
+    "results/summary/p2_isic_box/failures.csv": "444a78644f8ff03fe354e149c709478491942de531cd156ad855312141c1d305",
+    "results/summary/p2_isic_box/integrity.csv": "8b62daa3b29d0599392b3f853cc602e9970e4c22fbd8fd045e6d8bd0a5ba5cc7",
+    "results/summary/p2_isic_box/metrics.csv": "39076d3a1f733d323334c9a61ba2a56dc2283294ce02feb37f79d08b8692942a",
+    "results/summary/p2_isic_box/paired_tests.csv": "1f04c162f760b1bc5f809f7b9ef1472cc9111d6a37e0a4d67dfe19957a3489fb",
+    "results/summary/p2_isic_box/unet_training.pdf": "afcbf5e5bfb67c5351915f58c93fea7ab6c63803369ba415d9d21bf2e03f24eb",
+    "results/summary/p2_isic_box/unet_training.png": "e3629080ad7f414dac5967df93821e907488953df0e4f1bcb1ff3c8d26639b33"
+  }
+}

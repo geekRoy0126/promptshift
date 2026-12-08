@@ -1,0 +1,29 @@
+{
+  "stage": "box",
+  "snapshot_sha256": "4910a5b75acb33b84d0c2a77bdc7b2dd3f271e813f0ea963c791e31b87242f50",
+  "experiment": "p2_isic_box",
+  "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "metrics_adapter": "exact 4-connected OpenCV erosion + cKDTree Euclidean surface distances, full resolution",
+  "utc": "2026-12-08T03:27:37.971470+00:00",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "opencv-python-headless": "5.1.0.95",
+    "segment-anything": "1.0"
+  },
+  "files": {
+    "results/raw/p2_isic_box/sam_vit_b.csv": "2787fd913a5d590a884178650c808ca64d077d9d5596f02f39035fe51db9553c",
+    "results/raw/p2_isic_box/sam_vit_b_objects.csv": "4bc6d8a89579de868b737de7ac6499e257a72c6b0ba700f7c77bb7b26c22b914",
+    "results/raw/p2_isic_box/sam_vit_b_summary.json": "dfbd66cb0cb6f6beb87ae808ee93645b6ebb03c89ed1039c3b2ee630f8a190ae",
+    "results/raw/p2_isic_box/sam_vit_h.csv": "e34ead8d8fd4876abdc4c4e6df617641d7b6be42beac26ca2bcf8f1920ccb520",
+    "results/raw/p2_isic_box/sam_vit_h_objects.csv": "b69a542c977205d923dd2d19c33ce01fd9fbb9070c6227a947474d0795a4ecda",
+    "results/raw/p2_isic_box/sam_vit_h_summary.json": "1555a6a4df7d712ceeb5be5d900a3b4fc4a4e49eb8f163899ff6f7f50294b08f",
+    "results/raw/p2_isic_box/medsam.csv": "793534c843ebad69f6df719f01be457ac6cf59a488eb4f5ebcb3190451f913b2",
+    "results/raw/p2_isic_box/medsam_objects.csv": "7107d461e24458074d6c5fe3053ee5206444d7c0470095568d0c778f593a0c0b",
+    "results/raw/p2_isic_box/medsam_summary.json": "946b148fac0cc28805cf118c928f8c07cfc541e331d3fe672f1a85adfc5ee8e4"
+  }
+}

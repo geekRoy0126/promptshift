@@ -1,0 +1,62 @@
+{
+  "dataset": "isic2018",
+  "experiment": "p2_isic_box",
+  "complete": true,
+  "missing_methods": [],
+  "missing_baselines": [],
+  "prompted_rows": 37368,
+  "baseline_rows": 1038,
+  "training_epochs": 60,
+  "best_epoch": 41,
+  "best_val_dice": 0.9093594631805277,
+  "unet_test_dice": 0.9044414696909278,
+  "unet_test_iou": 0.8395590586658481,
+  "source_model_commits": {
+    "sam_vit_b": [
+      "unknown"
+    ],
+    "sam_vit_h": [
+      "unknown"
+    ],
+    "medsam": [
+      "unknown"
+    ],
+    "unet": [
+      "unknown"
+    ],
+    "classical": [
+      "unknown"
+    ]
+  },
+  "input_sha256": {
+    "cache/source_4910a5b75acb/configs/default.yaml": "e9804fd06ef79984b51739e37be8880dcc801103beee747955ef5e9ad5ff8ad0",
+    "cache/source_4910a5b75acb/configs/p2_isic_box.yaml": "7f35791a8c9eeae94aea0218fea2d49e01305124ae4542b0f1a5dc467cb8f10a",
+    "cache/source_4910a5b75acb/splits/isic2018.json": "46445f6e8fc5b0a406540aee06ce96c2a5b3dad12e275d8b74712422f3ce6b6e",
+    "results/raw/p2_isic_box/sam_vit_b.csv": "2787fd913a5d590a884178650c808ca64d077d9d5596f02f39035fe51db9553c",
+    "results/raw/p2_isic_box/sam_vit_h.csv": "e34ead8d8fd4876abdc4c4e6df617641d7b6be42beac26ca2bcf8f1920ccb520",
+    "results/raw/p2_isic_box/medsam.csv": "793534c843ebad69f6df719f01be457ac6cf59a488eb4f5ebcb3190451f913b2",
+    "results/raw/p2_isic_box/unet.csv": "16091d06532e82cd0b48140c13d33d1ef5fa4fe4289260790b7e507d506367d2",
+    "results/raw/p2_isic_box/classical.csv": "cb4a6baaebfde8a92bc4c10043e62cfed4473d15dcfaf31ee2b120621302f077",
+    "results/raw/p2_isic_box/unet_history.csv": "fc6d83c0631ada468b08eb5c585b44cd928a7528df21492b873757e3c836788f",
+    "results/raw/p2_isic_box/unet_train.json": "2512d698c3c93b52e5c81ad43f9f9784ee691ce59109e63f363d96671a4de8d9"
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.6",
+    "pyyaml": "6.0.3"
+  },
+  "notes": [
+    "Seeds averaged within images; 2,000 image bootstrap draws (95% CI, seed 42).",
+    "Holm correction across levels within each model pair and perturbation.",
+    "HD95 omits non-finite image averages; sample counts are exported.",
+    "Blank baseline level means no prompt; baseline rows are included in metrics.csv.",
+    "Crossover interpolation is descriptive, not a significance threshold.",
+    "Failure rankings are numerical, not manually verified causal explanations.",
+    "Matching box IoU supports pairing; original model inference was not rerun.",
+    "U-Net trained with one seed (default seed 0); planned multi-seed extension is not included.",
+    "ISIC is seen by MedSAM; no unseen-domain generalization claim."
+  ]
+}

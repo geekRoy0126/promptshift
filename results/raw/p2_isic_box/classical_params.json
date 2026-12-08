@@ -1,0 +1,39 @@
+{
+  "method": "classical",
+  "dataset": "isic2018",
+  "params": {
+    "channel": "hsv_s",
+    "polarity": "high",
+    "sigma": 4,
+    "radius": 10
+  },
+  "selection": "max mean Dice on train (1816 images); validation reported; test evaluated with fixed parameters",
+  "train_dice": 0.6815040146344422,
+  "val_dice": 0.684028915802494,
+  "test_dice": 0.6727590135606146,
+  "n_test": 519,
+  "grid": {
+    "channel": [
+      "lab_L",
+      "lab_a",
+      "lab_b",
+      "hsv_s",
+      "hsv_v"
+    ],
+    "polarity": [
+      "high",
+      "low"
+    ],
+    "sigma": [
+      1,
+      2,
+      4
+    ],
+    "radius": [
+      2,
+      5,
+      10
+    ]
+  },
+  "source_snapshot_sha256": "4910a5b75acb33b84d0c2a77bdc7b2dd3f271e813f0ea963c791e31b87242f50"
+}

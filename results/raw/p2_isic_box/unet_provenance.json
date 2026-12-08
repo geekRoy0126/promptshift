@@ -1,0 +1,24 @@
+{
+  "stage": "unet",
+  "snapshot_sha256": "4910a5b75acb33b84d0c2a77bdc7b2dd3f271e813f0ea963c791e31b87242f50",
+  "experiment": "p2_isic_box",
+  "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "metrics_adapter": "exact 4-connected OpenCV erosion + cKDTree Euclidean surface distances, full resolution",
+  "utc": "2026-12-08T08:39:37.506086+00:00",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "opencv-python-headless": "5.1.0.95",
+    "segmentation-models-pytorch": "0.6.0",
+    "segment-anything": "1.0"
+  },
+  "files": {
+    "results/raw/p2_isic_box/unet.csv": "16091d06532e82cd0b48140c13d33d1ef5fa4fe4289260790b7e507d506367d2",
+    "results/raw/p2_isic_box/unet_history.csv": "fc6d83c0631ada468b08eb5c585b44cd928a7528df21492b873757e3c836788f",
+    "results/raw/p2_isic_box/unet_train.json": "2512d698c3c93b52e5c81ad43f9f9784ee691ce59109e63f363d96671a4de8d9"
+  }
+}

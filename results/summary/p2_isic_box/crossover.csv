@@ -1,0 +1,7 @@
+model,baseline,n_images,first_level,interp,label
+sam_vit_b,unet,519,0,0,below at 0%
+sam_vit_b,classical,519,0.3,0.236535790412609,30%
+sam_vit_h,unet,519,0,0,below at 0%
+sam_vit_h,classical,519,0.5,0.339378208337159,50%
+medsam,unet,519,0.1,0.0679766680636569,10%
+medsam,classical,519,0.3,0.267725921666392,30%
