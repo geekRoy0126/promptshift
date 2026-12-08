@@ -192,19 +192,18 @@ and [MedSAM](https://github.com/bowang-lab/MedSAM) repositories are the sources.
 Dataset-specific U-Net checkpoints and three fine-tuned MedSAM decoders are
 team-generated artifacts, not these official pretrained weights. Their training
 metadata/hashes and result CSVs are committed, but the large checkpoint bytes are
-not. The [BUSI best U-Net checkpoint](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) is available
-with link-viewer access (97,920,011 bytes); save it under
-`checkpoints/c_busi_box/unet_best.pt` in the configured storage root. Its SHA-256
-is `1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9`.
-Other team checkpoints (Google Drive, anyone with the link can view; use **Download**):
+not. Team checkpoint download links are listed below (Google Drive; use **Download**).
 
 | Checkpoint | Save as (under the storage root) | Size (bytes) |
 |---|---|---:|
+| [BUSI best U-Net](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) | `checkpoints/c_busi_box/unet_best.pt` | 97,920,011 |
 | [Kvasir best U-Net](https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view) | `checkpoints/p1_kvasir_pilot/unet_best.pt` | 97,920,011 |
 | [ISIC best U-Net](https://drive.google.com/file/d/113h4t2UtMFIkYbr5-WSa9G8bgs7wP63F/view) | `checkpoints/p2_isic_box/unet_best.pt` | 97,920,011 |
 | [MedSAM decoder `out20`](https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view) | `weights/finetuned/medsam_ft_out20.pt` | 16,280,127 |
 | [MedSAM decoder `out50`](https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view) | `weights/finetuned/medsam_ft_out50.pt` | 16,280,127 |
 | [MedSAM decoder `sym50`](https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view) | `weights/finetuned/medsam_ft_sym50.pt` | 16,280,127 |
+
+BUSI best U-Net SHA-256: `1ce1a75156b22f37b78bd5e1953146fd5bfc466012a8e695f4057aded8cfdfc9`.
 
 Command line: `gdown --fuzzy '<link>' -O <storage root>/<path>`.
 CSV-only reproduction works without checkpoints. See the handoff document for
