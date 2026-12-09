@@ -37,17 +37,15 @@ datasets retain image-level statistics. No GPU inference is performed by this au
 
 ## Remaining handoff items
 
-1. **Team checkpoint access:** BUSI best U-Net now has verified link-viewer access
-   and a matching historical SHA-256; see `data_and_checkpoint_access.md`. Supply
-   the remaining Kvasir/ISIC U-Net and tuned-decoder files or document retraining
-   as the chosen reproduction route.
+1. **Team checkpoint access:** download links for all six team checkpoints (BUSI,
+   Kvasir and ISIC best U-Nets; three tuned decoders) are in the README. The owner
+   must keep each file at "anyone with the link: viewer" access.
 2. **Dataset handoff acceptance:** public source URLs and exact reconstruction are
    in the README. If the instructor requires a team-hosted cloud mirror, supply
    an approved accessible mirror. No unsupported sharing claim is made.
-3. **Additional mask-overlay galleries:** original Kvasir B/MedSAM panels exist.
-   New cached category tables and numerical case galleries cover H and decoder
-   variants. Optional predicted-mask overlays still require P3_02 with image and
-   checkpoint access; the numerical heatmaps are not masks.
+3. **Mask-overlay galleries:** original Kvasir B/MedSAM panels exist; cached category
+   tables and numerical case galleries cover H and the decoder variants. Further
+   predicted-mask overlays were dropped from scope.
 4. **Final submission materials:** integrate the latest findings into the team's
    report/presentation, explicitly identify unresolved scope, and submit the final
    repository revision. Do not reuse the Phase 2 27,402-record total as the final

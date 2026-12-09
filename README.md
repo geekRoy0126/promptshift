@@ -245,7 +245,7 @@ scope choice, not proof a baseline cannot be trained on the full COCO dataset.
 | Member | Recorded work and source |
 |---|---|
 | Ruoyu Wang | Shared framework, Kvasir/COCO experiments, decoder fine-tuning and category gallery. See [Phase 3 work](docs/phase3_role_a.md) and PRs #5, #7, #8, #10, #11. |
-| Hao Wang | ISIC box experiments, U-Net/classical baseline and exported analysis, credited in [ISIC results](docs/isic_phase3_results.md). Shared training implementations are reused by dataset owners. |
+| Hao Wang | Phase 2 Kvasir box run and slides; ISIC box experiments, U-Net/classical baseline and exported analysis, credited in [ISIC results](docs/isic_phase3_results.md); Kvasir three-model statistics (`scripts/analyze_kvasir_phase3.py`). Shared training implementations are reused by dataset owners. |
 | Jiani He | BUSI box/click experiments, baseline execution using shared trainers, statistical analysis, failure descriptions and Gradio validation. See [Role C record](docs/role_c_final.md) and PRs #2, #3, #4, #6, #9. |
 
 The final documentation distinguishes shared implementations from experiment

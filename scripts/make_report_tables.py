@@ -113,7 +113,7 @@ def table_parity(paths) -> str:
 def load_raw(paths, exp_id: str) -> dict[str, pd.DataFrame]:
     d = paths.raw_results / exp_id
     return {
-        m: pd.read_csv(d / f"{m}.csv", dtype={"image_id": str})
+        m: pd.read_csv(d / f"{m}.csv", dtype={"image_id": str, "git_sha": str})
         for m in MODEL_ORDER
         if (d / f"{m}.csv").exists()
     }
