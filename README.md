@@ -198,7 +198,7 @@ not. Team checkpoint download links are listed below (Google Drive; use **Downlo
 |---|---|---:|
 | [BUSI best U-Net](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) | `checkpoints/c_busi_box/unet_best.pt` | 97,920,011 |
 | [Kvasir best U-Net](https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view) | `checkpoints/p1_kvasir_pilot/unet_best.pt` | 97,920,011 |
-| [ISIC best U-Net](https://drive.google.com/file/d/113h4t2UtMFIkYbr5-WSa9G8bgs7wP63F/view) | `checkpoints/p2_isic_box/unet_best.pt` | 97,920,011 |
+| [ISIC best U-Net](https://drive.google.com/file/d/1ByhaY3C5qfx0SLAVXSmLDnpyxWjo-JRM/view) | `checkpoints/p2_isic_box/unet_best.pt` | 97,920,011 |
 | [MedSAM decoder `out20`](https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view) | `weights/finetuned/medsam_ft_out20.pt` | 16,280,127 |
 | [MedSAM decoder `out50`](https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view) | `weights/finetuned/medsam_ft_out50.pt` | 16,280,127 |
 | [MedSAM decoder `sym50`](https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view) | `weights/finetuned/medsam_ft_sym50.pt` | 16,280,127 |
