@@ -1,8 +1,7 @@
 | method | images | Dice [CI] | IoU | NSD (2 px) | HD95 (px) | empty predictions |
 |---|---|---|---|---|---|---|
+| unet | 200 | 0.896 [0.869, 0.920] | 0.845 | 0.503 | 45.893 | 1 |
 | classical | 200 | 0.364 [0.329, 0.399] | 0.257 | 0.073 | 265.309 | 0 |
-
-unet: TBD (not run yet).
 
 HD95 means exclude empty predictions (NaN); their count is the last column.
 

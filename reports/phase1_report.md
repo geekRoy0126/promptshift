@@ -74,19 +74,45 @@ Test split × 3 models × box jitter (6 levels × 3 seeds) + box scale (6 levels
 
 ### 4.1 Run integrity
 
-TBD — pilot not run yet (notebook P1_03)
+| model | images | rows | expected rows | invalid rows | empty predictions | git_sha |
+|---|---|---|---|---|---|---|
+| sam_vit_b | 200 | 4800 | 4800 | 0 | 4 | b670576 |
+| sam_vit_h | 200 | 4800 | 4800 | 0 | 1 | 45620e1 |
+| medsam | 200 | 4800 | 4800 | 0 | 0 | b670576 |
 
 ### 4.2 Box jitter
 
-TBD — pilot not run yet
+| jitter r | sam_vit_b | sam_vit_h | medsam |
+|---|---|---|---|
+| 0.000 | 0.919 [0.906, 0.930] | 0.938 [0.925, 0.947] | 0.969 [0.967, 0.972] |
+| 0.050 | 0.918 [0.908, 0.927] | 0.942 [0.935, 0.948] | 0.952 [0.948, 0.955] |
+| 0.100 | 0.894 [0.880, 0.907] | 0.926 [0.915, 0.935] | 0.919 [0.914, 0.924] |
+| 0.200 | 0.813 [0.791, 0.832] | 0.872 [0.857, 0.885] | 0.832 [0.822, 0.842] |
+| 0.300 | 0.673 [0.645, 0.704] | 0.775 [0.754, 0.796] | 0.726 [0.711, 0.740] |
+| 0.500 | 0.392 [0.361, 0.421] | 0.484 [0.452, 0.513] | 0.499 [0.479, 0.520] |
 
-TBD — pilot not run yet
+Mean Dice over test images (seeds averaged within each image first) with a 95% percentile bootstrap CI over images (2000 resamples, seed 42). Preliminary.
+
+| model | Dice @ 0% | Dice @ 20% | ΔDice (0 → 20%) [CI] |
+|---|---|---|---|
+| sam_vit_b | 0.919 | 0.813 | 0.107 [0.089, 0.125] |
+| sam_vit_h | 0.938 | 0.872 | 0.066 [0.053, 0.079] |
+| medsam | 0.969 | 0.832 | 0.137 [0.127, 0.148] |
 
 Figure: `figures/p1_kvasir_box_jitter.png` (lines = foundation models with 95% CI bands; dashed = U-Net, dotted = classical baseline, both without prompts).
 
 ### 4.3 Box scale
 
-TBD — pilot not run yet
+| scale s | sam_vit_b | sam_vit_h | medsam |
+|---|---|---|---|
+| 0.800 | 0.792 [0.768, 0.816] | 0.854 [0.836, 0.870] | 0.694 [0.683, 0.704] |
+| 0.900 | 0.909 [0.899, 0.917] | 0.933 [0.925, 0.939] | 0.861 [0.853, 0.868] |
+| 1.000 | 0.919 [0.906, 0.930] | 0.938 [0.925, 0.947] | 0.969 [0.967, 0.972] |
+| 1.100 | 0.889 [0.862, 0.912] | 0.931 [0.916, 0.943] | 0.973 [0.971, 0.975] |
+| 1.250 | 0.833 [0.798, 0.865] | 0.855 [0.823, 0.886] | 0.936 [0.930, 0.942] |
+| 1.500 | 0.629 [0.580, 0.677] | 0.693 [0.649, 0.734] | 0.816 [0.804, 0.828] |
+
+Mean Dice over test images (seeds averaged within each image first) with a 95% percentile bootstrap CI over images (2000 resamples, seed 42). Preliminary.
 
 Figures: `figures/p1_kvasir_box_scale.png`; Dice against prompt-box IoU: `figures/p1_kvasir_dice_vs_boxiou.png`; qualitative examples: `figures/p1_kvasir_examples.png`.
 
@@ -96,19 +122,63 @@ Same 200 test images and the same metric code. U-Net: smp U-Net (ResNet-34, Imag
 
 | method | images | Dice [CI] | IoU | NSD (2 px) | HD95 (px) | empty predictions |
 |---|---|---|---|---|---|---|
+| unet | 200 | 0.896 [0.869, 0.920] | 0.845 | 0.503 | 45.893 | 1 |
 | classical | 200 | 0.364 [0.329, 0.399] | 0.257 | 0.073 | 265.309 | 0 |
-
-unet: TBD (not run yet).
 
 HD95 means exclude empty predictions (NaN); their count is the last column.
 
 Classical parameters (chosen by max mean Dice on train (700 images); test evaluated once): channel `lab_L`, object = `high` side of the Otsu threshold, Gaussian sigma = 1, open/close radius = 10 px; train Dice 0.351, val Dice 0.332. Grid: {'channel': ['lab_L', 'lab_a', 'lab_b', 'hsv_s', 'hsv_v'], 'polarity': ['high', 'low'], 'sigma': [1, 2, 4], 'radius': [2, 5, 10]}.
 
-TBD — pilot not run yet
+| model | first jitter level below U-Net | interpolated crossover |
+|---|---|---|
+| sam_vit_b | 10% | 9.6% |
+| sam_vit_h | 20% | 15.6% |
+| medsam | 20% | 12.7% |
+
+U-Net test Dice = 0.896. Crossover = first box-jitter level whose mean Dice is below the U-Net mean, interpolated linearly between the two neighbouring levels. Preliminary (one U-Net seed; see the Wilcoxon table for significance).
 
 ### 4.5 Paired tests (preliminary)
 
-TBD — pilot not run yet
+| comparison | jitter r | n | mean ΔDice | p (Holm) |
+|---|---|---|---|---|
+| sam_vit_b − sam_vit_h | 0 | 200 | -0.0189 | 3.57e-21 |
+| sam_vit_b − sam_vit_h | 0.05 | 200 | -0.0241 | 4.65e-26 |
+| sam_vit_b − sam_vit_h | 0.1 | 200 | -0.0317 | 1.63e-23 |
+| sam_vit_b − sam_vit_h | 0.2 | 200 | -0.0596 | 3.57e-21 |
+| sam_vit_b − sam_vit_h | 0.3 | 200 | -0.101 | 1.63e-23 |
+| sam_vit_b − sam_vit_h | 0.5 | 200 | -0.0919 | 3.31e-17 |
+| sam_vit_b − medsam | 0 | 200 | -0.0502 | 9.34e-32 |
+| sam_vit_b − medsam | 0.05 | 200 | -0.0339 | 9.66e-19 |
+| sam_vit_b − medsam | 0.1 | 200 | -0.0249 | 0.0863 |
+| sam_vit_b − medsam | 0.2 | 200 | -0.0197 | 0.525 |
+| sam_vit_b − medsam | 0.3 | 200 | -0.0521 | 0.0863 |
+| sam_vit_b − medsam | 0.5 | 200 | -0.108 | 1.78e-11 |
+| sam_vit_h − medsam | 0 | 200 | -0.0313 | 1.53e-28 |
+| sam_vit_h − medsam | 0.05 | 200 | -0.00982 | 0.00894 |
+| sam_vit_h − medsam | 0.1 | 200 | 0.00677 | 7.43e-05 |
+| sam_vit_h − medsam | 0.2 | 200 | 0.0399 | 3.79e-11 |
+| sam_vit_h − medsam | 0.3 | 200 | 0.049 | 1.1e-07 |
+| sam_vit_h − medsam | 0.5 | 200 | -0.0157 | 0.311 |
+| sam_vit_b − unet | 0 | 200 | 0.0232 | 0.00185 |
+| sam_vit_b − unet | 0.05 | 200 | 0.0222 | 0.000206 |
+| sam_vit_b − unet | 0.1 | 200 | -0.00175 | 1.32e-08 |
+| sam_vit_b − unet | 0.2 | 200 | -0.0833 | 4.83e-17 |
+| sam_vit_b − unet | 0.3 | 200 | -0.222 | 3.79e-23 |
+| sam_vit_b − unet | 0.5 | 200 | -0.504 | 1.52e-30 |
+| sam_vit_h − unet | 0 | 200 | 0.0421 | 1 |
+| sam_vit_h − unet | 0.05 | 200 | 0.0463 | 1 |
+| sam_vit_h − unet | 0.1 | 200 | 0.03 | 0.0111 |
+| sam_vit_h − unet | 0.2 | 200 | -0.0237 | 6.54e-11 |
+| sam_vit_h − unet | 0.3 | 200 | -0.121 | 6.28e-18 |
+| sam_vit_h − unet | 0.5 | 200 | -0.412 | 1.07e-28 |
+| medsam − unet | 0 | 200 | 0.0734 | 7.6e-17 |
+| medsam − unet | 0.05 | 200 | 0.0562 | 0.0696 |
+| medsam − unet | 0.1 | 200 | 0.0232 | 7.17e-05 |
+| medsam − unet | 0.2 | 200 | -0.0636 | 1.78e-14 |
+| medsam − unet | 0.3 | 200 | -0.17 | 1.48e-21 |
+| medsam − unet | 0.5 | 200 | -0.396 | 1.08e-28 |
+
+Two-sided paired Wilcoxon signed-rank test per level on per-image Dice (seeds averaged); Holm correction across the levels of each comparison. Preliminary.
 
 ## 5. Issues and design decisions
 
