@@ -1,6 +1,6 @@
 # Final submission checklist
 
-Updated December 8, 2026 for the Phase 3 assignment (due December 8, 600 points).
+Updated December 9, 2026 for the Phase 3 assignment (due December 8, 600 points).
 The assignment requires functional implementation, final evaluation, source code,
 comprehensive documentation, accessible datasets and identifiable contributions.
 It does not specify a required Word-report format or slide count in this handout.
@@ -37,17 +37,14 @@ datasets retain image-level statistics. No GPU inference is performed by this au
 
 ## Remaining handoff items
 
-1. **Team checkpoint access:** BUSI best U-Net now has verified link-viewer access
-   and a matching historical SHA-256; see `data_and_checkpoint_access.md`. Supply
-   the remaining Kvasir/ISIC U-Net and tuned-decoder files or document retraining
-   as the chosen reproduction route.
-2. **Dataset handoff acceptance:** public source URLs and exact reconstruction are
-   in the README. If the instructor requires a team-hosted cloud mirror, supply
-   an approved accessible mirror. No unsupported sharing claim is made.
-3. **Additional mask-overlay galleries:** original Kvasir B/MedSAM panels exist.
-   New cached category tables and numerical case galleries cover H and decoder
-   variants. Optional predicted-mask overlays still require P3_02 with image and
-   checkpoint access; the numerical heatmaps are not masks.
+1. **Team checkpoint access — complete:** all six team checkpoint links were
+   anonymously opened and binary-download tested on December 9. The current ISIC
+   link is synchronized with the README. BUSI also matches its historical checksum.
+2. **Dataset access:** public source URLs, fixed splits and reconstruction details
+   are documented in the README. Use those sources under their provider terms.
+3. **Gallery scope:** the delivered Kvasir B/MedSAM mask panels and expanded cached
+   numerical category galleries are final scope, as agreed in PR #13. Additional
+   predicted-mask overlays are not a remaining submission task.
 4. **Final submission materials:** integrate the latest findings into the team's
    report/presentation, explicitly identify unresolved scope, and submit the final
    repository revision. Do not reuse the Phase 2 27,402-record total as the final
@@ -97,3 +94,11 @@ folders. The largest independently recomputed summary-mean difference was below
 tolerance; only uncertainty, inference units and descriptive count fields changed.
 Source versions, raw hashes, counts and scope are in
 `results/validation/final_submission/`.
+
+## December 9 documentation and notebook synchronization
+
+The three saved ISIC notebooks are consolidated under `notebooks/`; root duplicates
+are removed and the README links to the canonical files. Execution outputs are
+preserved, including the box notebook download diagnostic and checksum-verified
+MedSAM fallback. All code cells compile; the saved GPU experiments were not rerun.
+All six team checkpoint downloads return binary files without account sign-in.
