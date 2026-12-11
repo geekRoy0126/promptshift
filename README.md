@@ -132,7 +132,7 @@ notebooks. Saved result CSVs permit CPU analysis without rerunning GPU work.
 | Kvasir original models and U-Net | `P1_03_kvasir_box_pilot`, `P1_04_unet_kvasir`; combined `P1_run_all` |
 | COCO original models | `P2_run_all` with COCO selected; retain the fixed 1,000-instance test split |
 | BUSI boxes, points, baselines/demo | `C_01_busi_analysis`, `C_02_busi_clicks`, `C_03_busi_baselines_demo` |
-| ISIC original models and U-Net | `P3_01_isic_box`, `P3_02_isic_unet`, `P3_03_isic_analysis` |
+| ISIC original models and U-Net | [Box experiments](notebooks/P3_01_isic_box.ipynb), [U-Net](notebooks/P3_02_isic_unet.ipynb), [Analysis](notebooks/P3_03_isic_analysis.ipynb); saved execution outputs retained |
 | MedSAM decoder training and Kvasir/BUSI evaluation | `P3_01_medsam_decoder_ft` |
 | Real-image Kvasir mask-overlay galleries | `P3_02_kvasir_stats_and_galleries`; needs images, SAM weights and tuned decoder checkpoints |
 | CSV-only Kvasir statistics | `python scripts/analyze_kvasir_phase3.py` |
@@ -144,8 +144,9 @@ notebooks. Saved result CSVs permit CPU analysis without rerunning GPU work.
 | Final cross-dataset table | `python scripts/make_cross_dataset_table.py` |
 | Demo | `python scripts/demo.py`; see [demo instructions](docs/demo_reproduction.md) |
 
-Generated shared notebooks come from `scripts/build_notebooks.py`. ISIC notebooks
-retain the provided source snapshot and have separate reproduction notes in
+Generated shared notebooks come from `scripts/build_notebooks.py`. ISIC notebooks in `notebooks/` retain the supplied embedded source snapshot and
+saved local execution outputs, including the box-download diagnostic/fallback. They
+have separate reproduction notes in
 `docs/isic_phase3_results.md`. Training checkpoints are selected using validation
 results, never test scores. No missing results should be filled with mock scores.
 

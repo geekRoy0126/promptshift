@@ -1,0 +1,50 @@
+{
+  "verified_date": "2026-12-09",
+  "source_revision": "1125f9e",
+  "method": "Anonymous viewer GET and ranged binary download GET, following Drive download confirmation where required; no account cookies or credentials",
+  "download_scope": "First bytes only; no full checksum recomputation",
+  "links": [
+    {
+      "model": "BUSI U-Net",
+      "url": "https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    },
+    {
+      "model": "Kvasir U-Net",
+      "url": "https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    },
+    {
+      "model": "ISIC U-Net",
+      "url": "https://drive.google.com/file/d/1ByhaY3C5qfx0SLAVXSmLDnpyxWjo-JRM/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    },
+    {
+      "model": "MedSAM out20",
+      "url": "https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    },
+    {
+      "model": "MedSAM out50",
+      "url": "https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    },
+    {
+      "model": "MedSAM sym50",
+      "url": "https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view",
+      "viewer_status": 200,
+      "binary_download_status": 206,
+      "signature_hex": "504b030400000808"
+    }
+  ]
+}

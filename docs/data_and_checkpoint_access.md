@@ -39,8 +39,14 @@ box/point inference. They do not reproduce a dataset-trained U-Net or tuned deco
 |---|---|---|---|
 | BUSI best U-Net | `checkpoints/c_busi_box/unet_best.pt` | Training history, metadata, test CSV and historical export hash | [Download best checkpoint](https://drive.google.com/file/d/1rjD_kWkNRnQEB3SiI1NFRx6OgDoGxdTI/view) (anyone with link, viewer) |
 | Kvasir best U-Net | `checkpoints/p1_kvasir_pilot/unet_best.pt` | Training history, metadata, test CSV | [Download best checkpoint](https://drive.google.com/file/d/1nyzU_50RiSgntzhWz088CYVc9kac4Wfi/view) |
-| ISIC best U-Net | `checkpoints/p2_isic_box/unet_best.pt` | Training history, provenance, metadata and test CSV | [Download best checkpoint](https://drive.google.com/file/d/113h4t2UtMFIkYbr5-WSa9G8bgs7wP63F/view) |
+| ISIC best U-Net | `checkpoints/p2_isic_box/unet_best.pt` | Training history, provenance, metadata and test CSV | [Download best checkpoint](https://drive.google.com/file/d/1ByhaY3C5qfx0SLAVXSmLDnpyxWjo-JRM/view) |
 | Three tuned MedSAM decoders | `weights/finetuned/medsam_ft_out20.pt`, `medsam_ft_out50.pt`, `medsam_ft_sym50.pt` | Histories, selection metadata, test CSVs | [out20](https://drive.google.com/file/d/15PYixmZ3VwA3XGz2kRAEpg2No4b_HjNZ/view), [out50](https://drive.google.com/file/d/11YQKZ-A3nRd0ekh6u9kWWFLAIAq1Q83D/view), [sym50](https://drive.google.com/file/d/10jWYFlITmEv9aDbFqQJ0_8ICzo_RCT7D/view) |
+
+All six team checkpoint links above were checked without Google authentication on
+2026-12-09. Each viewer page opened, and each download returned binary checkpoint
+bytes after any Drive large-file confirmation. This checks link access and file
+availability; full checkpoint checksums were not recomputed during this check.
+See `results/validation/final_submission/checkpoint_link_access.json`.
 
 The BUSI best checkpoint was located and its file-level link access verified on
 2026-12-08. Only this file is shared; the parent Drive folder remains private.

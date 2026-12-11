@@ -89,7 +89,7 @@ ViT-H and the tuned decoders; they are not new predicted-mask overlays.
 Full model training/inference is credited to the respective dataset/model owners.
 This final integration reuses the supplied outputs. See `final_submission.md` for
 remaining access and submission tasks, and `data_and_checkpoint_access.md` for
-public dataset sources versus unpublished team checkpoint download links.
+public dataset sources and verified team checkpoint download links.
 
 ## Final submission checklist
 
@@ -102,7 +102,8 @@ public dataset sources versus unpublished team checkpoint download links.
 - [x] Full fine-tuning results are committed with Kvasir and BUSI summaries.
 - [x] COCO/ISIC and Kvasir ViT-H/U-Net outputs are integrated; COCO baselines are outside this test-only evaluation.
 - [x] BUSI best U-Net download link shared read-only; size and SHA-256 match the historical export manifest.
-- [ ] Team confirms instructor access to public data sources or supplies any required mirror, provides remaining Kvasir/ISIC U-Net and tuned-decoder download links, and records the final source revision.
+- [x] All six team checkpoint links anonymously opened and binary-download tested on December 9; public dataset sources and fixed splits documented.
+- [ ] Team records its final submitted source revision.
 - [ ] Team finalizes its objectives-versus-results discussion and each member's contribution record.
 
 The assignment requires a functional implementation, comprehensive documentation,

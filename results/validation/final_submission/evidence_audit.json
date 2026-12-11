@@ -237,8 +237,9 @@
   "coco_instances": 1000,
   "coco_source_images": 872,
   "pending": [
-    "Remaining Kvasir/ISIC U-Net and tuned-decoder download links (BUSI U-Net shared)",
-    "Final report/presentation integration",
-    "New mask-overlay gallery requires image/weight access; numerical expansion exists"
-  ]
+    "Final report/presentation integration and final submitted source revision"
+  ],
+  "handoff_update_date": "2026-12-09",
+  "checkpoint_access_evidence": "results/validation/final_submission/checkpoint_link_access.json",
+  "gallery_scope": "Additional predicted-mask overlays excluded from final scope in PR #13; existing mask panels and cached numerical galleries retained."
 }
